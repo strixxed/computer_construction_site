@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema</title>
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <style>
+            .footerimg{
+                width:15px;
+                height:15px;
+            }
+            .footerlinks{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .footerpart{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                font-size:15px;
+                display:flex;
+                flex-direction:row;
+                justify-content:center;
+                gap:30px;
+                padding:10px;
+                margin-top:115px;
+                align-items:center;
+            }
+            body{
+                font-family:'Manrope', sans-serif;
+            }
+            .background{
+                background-color:#17141b;
+            }
+            .navlinks_main{
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .navlinks{
+                color:#A5A3A8;
+                text-decoration:none;
+            }
+            .Logo{
+                color:#F0EFF2;
+            }
+            .navbar{
+                display:flex;
+                flex-direction:row;
+                gap:50px;
+                padding:10px;
+                margin-top:10px;
+                align-items:center;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+            }
+            .brand{
+                display:flex;
+                align-items:center;
+                gap:15px;
+            }
+            .GitHub {
+                display:flex;
+                align-items:center;
+                gap:15px;
+                margin-left:auto;
+            }
+            .navlinks {
+                display:flex;
+                align-items:center;
+                gap: 50px;
+                transition: color 0.3s ease;
+                transform: 0.3s ease;
+            }
+            .navlinks:hover {
+                color: #F0EFF2;
+            }
+            .Title{
+                font-size:72px;
+                color:#F0EFF2;
+                margin-bottom:35px;
+                margin-top:35px;
+            }
+            .first{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-left:3px;
+                margin-right:3px;
+            }
+            .MainPageText{
+                width:40%;
+                padding-left:30px;
+            }
+            .MainPagePhoto{
+                width:60%;
+            }
+            .MainPagePhoto img{
+                width:100%;
+            }
+            .UnderTitle{
+                font-size:24px;
+                color:#A5A3A8;
+            }
+            .githublogo{
+                width:30px;
+                height:30px;
+            }
+            .teamlogo{
+                width:30px;
+                height:30px;
+            }
+            .widgets {
+                display:grid;
+                grid-template-columns:repeat(2, 1fr);
+                gap:25px;
+                margin-top:35px;
+            }
+            .widget {
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                justify-content:space-between;
+                min-height:150px;
+                padding:25px;
+                background-color:#1b181e;
+                border:1px solid #39343e;
+                border-radius:8px;
+                text-decoration:none;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+            .widget h2 {
+                font-size:25px;
+                margin:0 0 15px 0;
+                color:#F0EFF2;
+            }
+            .widget p {
+                font-size:16px;
+                line-height:1.5;
+                color:#A5A3A8;
+                margin:0;
+            }
+            .widget-arrow {
+                align-self:flex-end;
+                font-size:25px;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+            .widget:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+            .widget:hover .widget-arrow {
+                transform:translateX(5px);
+            }
+            .content-text {
+                flex: 6;
+                min-width: 0;
+                color: #A5A3A8;
+                font-size: 15px;
+                line-height: 1.4;
+            }
+            #intro {
+                border-left: 3px solid #A78BFA;
+                padding-left: 18px;
+                margin-bottom: 20px;
+            }
+            .section-heading {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #F0EFF2;
+                font-size: 21px;
+                margin-top: 20px;
+                margin-bottom: 5px;
+            }
+            .section-number {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 34px;
+                height: 27px;
+                background: #302B39;
+                border-radius: 8px;
+                color: #F0EFF2;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            .content-text p {
+                margin: 7px 0;
+            }
+            .content-text ul {
+                padding-left: 35px;
+                margin: 5px 0 10px;
+            }
+            .content-text li {
+                padding-left: 3px;
+                margin-bottom: 3px;
+            }
+            .content-text strong {
+                color: #F0EFF2;
+            }
+            .architecture {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                margin: 9px 0;
+            }
+            .architecture p {
+                margin: 0;
+            }
+            .architecture-tag {
+                min-width: 60px;
+                padding: 8px 10px;
+                text-align: center;
+                border-radius: 9px;
+                font-weight: bold;
+            }
+            .cisc {
+                background: #30213D;
+                color: #D68AFF;
+            }
+            .risc {
+                background: #29264A;
+                color: #A99AFF;
+            }
+            .accent {
+                color: #B68AFF !important;
+            }
+            .inline-code {
+                display: inline-block;
+                margin-top: 5px;
+                padding: 4px 10px;
+                background: #24202B;
+                border: 1px solid #494052;
+                border-radius: 6px;
+                color: #E5B8FF;
+                font-family: Consolas, monospace;
+            }
+            .timeline {
+                position: relative;
+                margin-left: 22px;
+                padding-left: 25px;
+                border-left: 1px solid #625477;
+            }
+            .timeline-item {
+                position: relative;
+                margin: 12px 0;
+            }
+            .timeline-item::before {
+                content: "";
+                position: absolute;
+                left: -31px;
+                top: 5px;
+                width: 10px;
+                height: 10px;
+                background: #A78BFA;
+                border: 3px solid #29232F;
+                border-radius: 50%;
+            }
+            .code-editor {
+                margin-top: 10px;
+                padding: 8px 0;
+                background: #19171D;
+                border: 1px solid #665078;
+                border-radius: 10px;
+                overflow-x: auto;
+                font-family: Consolas, monospace;
+            }
+            .editor-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 5px 14px 9px;
+                margin-bottom: 5px;
+                border-bottom: 1px solid #39343E;
+                color: #A5A3A8;
+                font-size: 12px;
+            }
+            .editor-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #A78BFA;
+            }
+            .editor-menu {
+                margin-left: auto;
+                letter-spacing: 3px;
+            }
+            .code-line {
+                display: flex;
+                align-items: baseline;
+                gap: 15px;
+                padding: 3px 14px;
+                white-space: pre;
+                font-size: 13px;
+            }
+            .line-number {
+                width: 20px;
+                text-align: right;
+                color: #77717F;
+                border-right: 1px solid #39343E;
+                padding-right: 10px;
+            }
+            .code-line code {
+                color: #D8D4DE;
+            }
+            .code-purple {
+                color: #C792EA;
+            }
+            .code-blue {
+                color: #82AAFF;
+            }
+            .code-green {
+                color: #A6C77A;
+            }
+            #opcr{
+                width:95%;
+                height:95%;
+                margin-left:20px;
+            }
+        </style>
+    </head>
+    <body class="background">
+        <nav class="navbar">
+            <div class="brand">
+                <a href="#">
+                    <img src="images/Untitled.png" class="teamlogo">
+                </a>
+                <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
+            </div>
+            <div class="navlinks">
+                <a href="main.html" class="navlinks">HOME PAGE</a>
+                <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+                <a href="sis.html" class="navlinks_main">DAL SISTEMA AL ISTRUZIONE</a>
+                <a href="ciclo.html" class="navlinks">CICLO</a>
+                <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+                <a href="prompt.html" class="navlinks">PROMPT</a>
+                <a href="ruoli.html" class="navlinks">RUOLI</a>
+                <a href="giochi.html" class="navlinks">GIOCHI</a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+            </div>
+            <div class="GitHub">
+                <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+                <a href="https://github.com/strixxed" target="_new">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+                </a>
+            </div>
+        </nav>
+        <main>
+            <section class="first">
+                <div class="MainPageText">
+                    <p class="Title">Dal Sistema All'Istruzione</p>
+                    <p class="UnderTitle" id="intro">
+                    Il passaggio <strong>dal sistema all'istruzione</strong> rappresenta il ponte fondamentale tra l'hardware fisico del computer (che abbiamo analizzato finora) e il software che lo fa funzionare. Questo ponte è definito <strong>Instruction Set Architecture (ISA)</strong>: il vocabolario nativo che la CPU è in grado di comprendere ed eseguire.
+                    </p>
+
+                    <div class="section-heading">
+                        <span class="section-number">1</span>
+                        <strong>Cos'è l'Instruction Set Architecture (ISA)?</strong>
+                    </div>
+
+                    <p class="UnderTitle">
+                        L'ISA è l'interfaccia astratta tra il programmatore (o il compilatore software) e l'hardware della CPU. Definisce:
+                    </p>
+
+                    <ul>
+                        <li class="UnderTitle">Quali operazioni la CPU può compiere (sommare, confrontare, spostare dati).</li>
+                        <li class="UnderTitle">Quali registri sono visibili.</li>
+                        <li class="UnderTitle">Come sono formattate le istruzioni in binario.</li>
+                    </ul>
+
+                    <p class="UnderTitle">Le due filosofie principali di ISA sono:</p>
+
+                    <div class="architecture">
+                        <span class="architecture-tag cisc">CISC</span>
+                        <p class="UnderTitle"><strong>(Complex Instruction Set Computer):</strong> Architetture come x86 (Intel/AMD) con istruzioni complesse e di lunghezza variabile, progettate per fare molto con poche righe di codice.</p>
+                    </div>
+
+                    <div class="architecture">
+                        <span class="architecture-tag risc">RISC</span>
+                        <p class="UnderTitle"><strong>(Reduced Instruction Set Computer):</strong> Architetture come ARM, basate su un set di istruzioni ridotto, semplice e a lunghezza fissa, ottimizzato per l'efficienza energetica e la velocità di esecuzione.</p>
+                    </div>
+
+                    <div class="section-heading">
+                        <span class="section-number">2</span>
+                        <strong>Anatomia di un'Istruzione Macchina</strong>
+                    </div>
+
+                    <p class="UnderTitle">
+                        Un'istruzione di basso livello non è altro che una sequenza di bit divisa in due parti principali:
+                    </p>
+
+                    <ul>
+                        <li class="UnderTitle">
+                            <strong class="accent">Opcode</strong> <strong>(Codice Operativo):</strong>
+                            Specifica <em>quale</em> operazione eseguire (es. <code>ADD</code> per sommare, <code>MOV</code> per copiare un dato, <code>JMP</code> per saltare a un'altra istruzione).
+                        </li>
+                        <li class="UnderTitle">
+                            <strong class="accent">Operandi:</strong>
+                            Indicano <em>su cosa</em> o <em>dove</em> eseguire l'operazione (possono essere indirizzi di memoria, registri interni o valori diretti).
+                        </li>
+                    </ul>
+
+                    <div class="section-heading">
+                        <span class="section-number">3</span>
+                        <strong>Dall'Alto Livello al Linguaggio Macchina</strong>
+                    </div>
+
+                    <p class="UnderTitle">
+                        Quando scrivi un programma in un linguaggio moderno (come C++, Python o Rust), il codice sorgente attraversa diversi strati prima di diventare comprensibile per la CPU:
+                    </p>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item">
+                            <p class="UnderTitle"><strong>Codice Sorgente:</strong></p>
+                            <div class="inline-code">c = a + b;</div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <p class="UnderTitle"><strong>Compilazione / Interpretazione:</strong></p>
+                            <p class="UnderTitle">Il compilatore traduce il codice logico in istruzioni Assembly, strettamente legate all'architettura della CPU:</p>
+
+                            <div class="code-editor">
+                                <div class="editor-header">
+                                    <span class="editor-dot"></span>
+                                    <span>Assembly</span>
+                                    <span class="editor-menu">•••</span>
+                                </div>
+
+                                <div class="code-line">
+                                    <span class="line-number">1</span>
+                                    <code><span class="code-purple">MOV</span> <span class="code-blue">EAX</span>, [a] <span class="code-green">; Sposta il valore di 'a' nel registro EAX</span></code>
+                                </div>
+
+                                <div class="code-line">
+                                    <span class="line-number">2</span>
+                                    <code><span class="code-purple">ADD</span> <span class="code-blue">EAX</span>, [b] <span class="code-green">; Aggiunge il valore di 'b' al registro EAX</span></code>
+                                </div>
+
+                                <div class="code-line">
+                                    <span class="line-number">3</span>
+                                    <code><span class="code-purple">MOV</span> [c], <span class="code-blue">EAX</span> <span class="code-green">; Salva il risultato nella variabile 'c'</span></code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <p class="UnderTitle"><strong>Traduzione Binaria:</strong>
+                            Ogni istruzione Assembly viene convertita esattamente nella sua sequenza di <strong class="accent">zeri e uno</strong> (codice macchina) che la CU sa decodificare direttamente nei circuiti elettrici.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="MainPagePhoto">
+                    <img src="images/ISA.png">
+                    <img src="images/opcr.png" id="opcr">
+                    <img src="images/lang.png">
+                </div>
+            </section>
+        </main>
+        <footer>
+            <nav class="footerpart">
+                <a href="#" class="footerlinks">
+                    <img src="images/Untitled.png" class="footerimg">
+                    &copy; 2026 CASTEDDU. All rights reserved.
+                </a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                    <img src="images/mail1.png" class="footerimg">
+                    Contact Mail
+                </a>
+                <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                    Creator's GitHub
+                </a>
+                <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                    <img src="images/rep.png" class="footerimg">
+                    Project's Repository
+                </a>
+            </nav>
+        </footer>
+    </body>
+</html>
