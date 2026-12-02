@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema</title>
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <style>
+            .footerimg{
+                width:15px;
+                height:15px;
+            }
+            .footerlinks{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .footerpart{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                font-size:15px;
+                display:flex;
+                flex-direction:row;
+                justify-content:center;
+                gap:30px;
+                padding:10px;
+                margin-top:115px;
+                align-items:center;
+            }
+            body{
+                font-family:'Manrope', sans-serif;
+            }
+            .background{
+                background-color:#17141b;
+            }
+            .navlinks_main{
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .navlinks{
+                color:#A5A3A8;
+                text-decoration:none;
+            }
+            .Logo{
+                color:#F0EFF2;
+            }
+            .navbar{
+                display:flex;
+                flex-direction:row;
+                gap:50px;
+                padding:10px;
+                margin-top:10px;
+                align-items:center;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                position:sticky;
+                top:10px;
+                z-index: 1000;
+            }
+            .brand{
+                display:flex;
+                align-items:center;
+                gap:15px;
+            }
+            .GitHub {
+                display:flex;
+                align-items:center;
+                gap:15px;
+                margin-left:auto;
+            }
+            .navlinks {
+                display:flex;
+                align-items:center;
+                gap: 50px;
+                transition: color 0.3s ease;
+                transform: 0.3s ease;
+            }
+            .navlinks:hover {
+                color: #F0EFF2;
+            }
+            .Title{
+                font-size:72px;
+                color:#F0EFF2;
+                margin-bottom:35px;
+                margin-top:35px;
+            }
+            .first{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-left:3px;
+                margin-right:3px;
+            }
+            .MainPageText{
+                width:40%;
+                padding-left:30px;
+            }
+            .MainPagePhoto{
+                width:60%;
+                padding-top:30px;
+            }
+            .MainPagePhoto img{
+                width:100%;
+            }
+            .UnderTitle{
+                font-size:24px;
+                color:#A5A3A8;
+            }
+            .githublogo{
+                width:30px;
+                height:30px;
+            }
+            .teamlogo{
+                width:30px;
+                height:30px;
+            }
+            .widgets {
+                display:grid;
+                grid-template-columns:repeat(2, 1fr);
+                gap:25px;
+                margin-top:35px;
+            }
+            .widget {
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                justify-content:space-between;
+                min-height:150px;
+                padding:25px;
+                background-color:#1b181e;
+                border:1px solid #39343e;
+                border-radius:8px;
+                text-decoration:none;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+            .widget h2 {
+                font-size:25px;
+                margin:0 0 15px 0;
+                color:#F0EFF2;
+            }
+            .widget p {
+                font-size:16px;
+                line-height:1.5;
+                color:#A5A3A8;
+                margin:0;
+            }
+            .widget-arrow {
+                align-self:flex-end;
+                font-size:25px;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+            .widget:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+            .widget:hover .widget-arrow {
+                transform:translateX(5px);
+            }
+            .content-text {
+                flex: 6;
+                min-width: 0;
+                color: #A5A3A8;
+                font-size: 15px;
+                line-height: 1.4;
+            }
+            #intro {
+                border-left: 3px solid #A78BFA;
+                padding-left: 18px;
+                margin-bottom: 20px;
+            }
+            .section-heading {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #F0EFF2;
+                font-size: 21px;
+                margin-top: 20px;
+                margin-bottom: 5px;
+            }
+            .section-number {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 34px;
+                height: 27px;
+                background: #302B39;
+                border-radius: 8px;
+                color: #F0EFF2;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            .content-text p {
+                margin: 7px 0;
+            }
+            .content-text ul {
+                padding-left: 35px;
+                margin: 5px 0 10px;
+            }
+            .content-text li {
+                padding-left: 3px;
+                margin-bottom: 3px;
+            }
+            .content-text strong {
+                color: #F0EFF2;
+            }
+            .architecture {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                margin: 9px 0;
+            }
+            .architecture p {
+                margin: 0;
+            }
+            .architecture-tag {
+                min-width: 60px;
+                padding: 8px 10px;
+                text-align: center;
+                border-radius: 9px;
+                font-weight: bold;
+            }
+            .cisc {
+                background: #30213D;
+                color: #D68AFF;
+            }
+            .risc {
+                background: #29264A;
+                color: #A99AFF;
+            }
+            .accent {
+                color: #B68AFF !important;
+            }
+            .inline-code {
+                display: inline-block;
+                margin-top: 5px;
+                padding: 4px 10px;
+                background: #24202B;
+                border: 1px solid #494052;
+                border-radius: 6px;
+                color: #E5B8FF;
+                font-family: Consolas, monospace;
+            }
+            .timeline {
+                position: relative;
+                margin-left: 22px;
+                padding-left: 25px;
+                border-left: 1px solid #625477;
+            }
+            .timeline-item {
+                position: relative;
+                margin: 12px 0;
+            }
+            .timeline-item::before {
+                content: "";
+                position: absolute;
+                left: -31px;
+                top: 5px;
+                width: 10px;
+                height: 10px;
+                background: #A78BFA;
+                border: 3px solid #29232F;
+                border-radius: 50%;
+            }
+            .code-editor {
+                margin-top: 10px;
+                padding: 8px 0;
+                background: #19171D;
+                border: 1px solid #665078;
+                border-radius: 10px;
+                overflow-x: auto;
+                font-family: Consolas, monospace;
+            }
+            .editor-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 5px 14px 9px;
+                margin-bottom: 5px;
+                border-bottom: 1px solid #39343E;
+                color: #A5A3A8;
+                font-size: 12px;
+            }
+            .editor-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #A78BFA;
+            }
+            .editor-menu {
+                margin-left: auto;
+                letter-spacing: 3px;
+            }
+            .code-line {
+                display: flex;
+                align-items: baseline;
+                gap: 15px;
+                padding: 3px 14px;
+                white-space: pre;
+                font-size: 13px;
+            }
+            .line-number {
+                width: 20px;
+                text-align: right;
+                color: #77717F;
+                border-right: 1px solid #39343E;
+                padding-right: 10px;
+            }
+            .code-line code {
+                color: #D8D4DE;
+            }
+            .code-purple {
+                color: #C792EA;
+            }
+            .code-blue {
+                color: #82AAFF;
+            }
+            .code-green {
+                color: #A6C77A;
+            }
+            #opcr{
+                width:95%;
+                height:95%;
+                margin-left:20px;
+            }
+            .anatomy-hero {
+                display: grid;
+                grid-template-columns: 0.85fr 1.15fr;
+                align-items: center;
+                gap: 30px;
+                min-height: 650px;
+                padding: 45px 30px;
+                margin-top: 50px;
+                background: #1b181e;
+                border: 1px solid #39343e;
+                border-radius: 10px;
+                margin-left:3px;
+                margin-right:3px;
+            }
+            .anatomy-intro {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+                min-width: 0;
+            }
+            .anatomy-eyebrow {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+
+                color: #F0EFF2;
+                font-size: 14px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                margin-bottom: 30px;
+            }
+            .anatomy-line {
+                width: 45px;
+                height: 3px;
+                background: #C69BFF;
+                border-radius: 5px;
+                box-shadow: 0 0 12px #A78BFA;
+            }
+            .anatomy-intro h1 {
+                color: #F0EFF2;
+                font-size: clamp(42px, 4vw, 68px);
+                line-height: 1.1;
+                margin: 0 0 25px;
+            }
+            .anatomy-description {
+                margin-bottom:45px;
+                border-left:3px solid #A78BFA;
+            }
+            .anatomy-description p {
+                color: #B9B6C8;
+                font-size: clamp(19px, 1.7vw, 27px);
+                line-height: 1.5;
+                margin: 5px 0;
+            }
+            .anatomy-instruction {
+                display: flex;
+                align-items: center;
+                gap: 22px;
+                width: 100%;
+                max-width: 550px;
+                padding: 20px;
+                background: #211C29;
+                border: 1px solid #785A91;
+                border-radius: 13px;
+                transition: 0.3s ease;
+            }
+
+            .anatomy-instruction:hover {
+                border-color: #C69BFF;
+                box-shadow: 0 0 18px #A78BFA20;
+            }
+            .instruction-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 65px;
+                height: 65px;
+                color: #C69BFF;
+                font-size: 38px;
+                border-right: 1px solid #A78BFA80;
+                padding-right: 20px;
+            }
+            .instruction-text p {
+                color: #F0EFF2;
+                font-size: 16px;
+                line-height: 1.5;
+                margin: 3px 0;
+            }
+            .instruction-text strong {
+                color: #D1A5FF;
+            }
+            .anatomy-visual {
+                position: relative;
+                width: 100%;
+                min-width: 0;
+                line-height: 0;
+            }
+            .anatomy-image {
+                display: block;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+            .anatomy-hotspot {
+                position: absolute;
+                display: block;
+                z-index: 2;
+
+                background: transparent;
+                border: none;
+                border-radius: 0;
+
+                cursor: pointer;
+                transition: none;
+                box-shadow: none;
+                outline: none;
+            }
+            .hotspot-motherboard {
+                left: 5%;
+                top: 8%;
+                width: 30%;
+                height: 12%;
+            }
+            .hotspot-cpu {
+                left: 7%;
+                top: 32%;
+                width: 20%;
+                height: 11%;
+            }
+            .hotspot-gpu {
+                left: 6%;
+                top: 55%;
+                width: 21%;
+                height: 11%;
+            }
+            .hotspot-psu {
+                left: 4%;
+                top: 75%;
+                width: 26%;
+                height: 13%;
+            }
+            .hotspot-ram {
+                left: 59%;
+                top: 21%;
+                width: 21%;
+                height: 11%;
+            }
+            .hotspot-ssd {
+                left: 69%;
+                top: 50%;
+                width: 20%;
+                height: 11%;
+            }
+            .hotspot-hdd {
+                left: 70%;
+                top: 71%;
+                width: 19%;
+                height: 11%;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            [id] {
+                scroll-margin-top: 110px;
+            }
+            @media (max-width: 1000px) {
+                .anatomy-hero {
+                    grid-template-columns: 1fr;
+                    gap: 35px;
+                    padding: 30px 20px;
+                }
+
+                .anatomy-intro {
+                    align-items: center;
+                    text-align: center;
+                }
+
+                .anatomy-instruction {
+                    text-align: left;
+                }
+
+                .anatomy-visual {
+                    max-width: 750px;
+                    margin: 0 auto;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .anatomy-hero {
+                    padding: 25px 15px;
+                }
+
+                .anatomy-intro h1 {
+                    font-size: 38px;
+                }
+
+                .anatomy-description p {
+                    font-size: 18px;
+                }
+
+                .anatomy-instruction {
+                    gap: 12px;
+                    padding: 13px;
+                }
+
+                .instruction-icon {
+                    width: 45px;
+                    height: 45px;
+                    font-size: 28px;
+                    padding-right: 12px;
+                }
+
+                .instruction-text p {
+                    font-size: 13px;
+                }
+            }
+            .Title {
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                gap:20px;
+                width:fit-content;
+                margin: 50px 0 40px;
+                padding:12px 35px;
+                border:1px solid #A78BFA;
+                border-radius:50px;
+                box-shadow:0 0 15px #A78BFA40;
+            }
+            .Title h1 {
+                margin:0;
+                color:#F0EFF2;
+                font-size:42px;
+            }
+            .title-icon {
+                color:#B68AFF;
+                font-size:30px;
+                font-weight:bold;
+            }
+            .ram{
+                display: grid;
+                grid-template-columns: 1fr 0.95fr;
+                gap: 25px;
+                align-items: stretch;
+                margin-top: 40px;
+                padding: 20px;
+                background: #1b181e;
+                border: 1px solid #39343e;
+                border-radius: 12px;
+            }
+            .ram-content {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                min-width: 0;
+            }
+            .ram-header {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+                flex-wrap: wrap;
+            }
+            .ram-title {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 10px 25px;
+                border: 1px solid #A78BFA;
+                border-radius: 50px;
+                box-shadow: 0 0 12px #A78BFA30;
+            }
+            .ram-title h1 {
+                margin: 0;
+                color: #F0EFF2;
+                font-size: 38px;
+            }
+            .ram-icon {
+                color: #B68AFF;
+                font-size: 32px;
+            }
+            .ram-subtitle {
+                color: #B8A0D8;
+                font-size: 20px;
+            }
+            .ram-intro {
+                padding: 12px 20px;
+                border-left: 4px solid #A78BFA;
+            }
+            .ram-intro p {
+                margin: 0;
+                color: #D0CDD5;
+                font-size: 17px;
+                line-height: 1.6;
+            }
+            .ram-card {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+                padding: 25px;
+                border: 1px solid #554268;
+                border-radius: 14px;
+                background: #1b181e;
+                transition: border-color 0.3s ease;
+            }
+
+            .ram-card:hover {
+                border-color: #A78BFA;
+            }
+
+            .ram-card-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 110px;
+                min-height: 100px;
+                color: #C58BFF;
+                font-size: 55px;
+                border-right: 1px solid #A78BFA;
+            }
+
+            .ram-card-text {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .ram-card-text h2 {
+                margin: 0 0 10px;
+                color: #F0EFF2;
+                font-size: 25px;
+            }
+
+            .ram-card-text p {
+                margin: 0;
+                color: #C5C1CC;
+                font-size: 17px;
+                line-height: 1.6;
+            }
+
+            .ram-accent {
+                color: #C58BFF;
+            }
+            .ram-visual {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 0;
+                overflow: hidden;
+            }
+            .ram-visual1 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 0;
+                overflow: hidden;
+                flex-direction:column;
+                align-self:flex-start;
+                margin-top:20px;
+            }
+
+            .ram-image {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 14px;
+                
+            }
+            .ram-image1 {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border-radius: 14px;
+            }
+        </style>
+    </head>
+    <body class="background">
+        <nav class="navbar">
+            <div class="brand">
+                <a href="#">
+                    <img src="images/Untitled.png" class="teamlogo">
+                </a>
+                <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
+            </div>
+            <div class="navlinks">
+                <a href="main.html" class="navlinks">HOME PAGE</a>
+                <a href="autopsia.html" class="navlinks_main">AUTOPSIA DEL PC</a>
+                <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+                <a href="ciclo.html" class="navlinks">CICLO</a>
+                <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+                <a href="prompt.html" class="navlinks">PROMPT</a>
+                <a href="ruoli.html" class="navlinks">RUOLI</a>
+                <a href="giochi.html" class="navlinks">GIOCHI</a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+            </div>
+            <div class="GitHub">
+                <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+                <a href="https://github.com/strixxed" target="_new">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+                </a>
+            </div>
+        </nav>
+        <main>
+            <section class="anatomy-hero">
+                <div class="anatomy-intro">
+                    <div class="Title">
+                        <span class="title-icon">⏻</span>
+                        <h1>Anatomia del PC</h1>
+                    </div>
+                    <div class="anatomy-description">
+                        <p style="margin-left:15px">Come è fatto un computer?</p>
+                        <p style="margin-left:15px">Quali sono i componenti principali di un computer?</p>
+                        <p style="margin-left:15px">Come funzionano?</p>
+                        <p style="margin-left:15px">Quali funzioni hanno?</p>
+                    </div>
+                    <div class="anatomy-instruction">
+                        <div class="instruction-icon">🖰</div>
+                        <div class="instruction-text">
+                            <p><strong>Clicca</strong> su un componente a destra</p>
+                            <p>e leggi tutte le informazioni su di esso.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="anatomy-visual">
+                    <img
+                        src="images/pcphoto.png"
+                        alt="Esploso dei componenti del computer"
+                        class="anatomy-image"
+                    >
+                    <a href="#motherboard" class="anatomy-hotspot hotspot-motherboard"
+                    aria-label="Vai alla sezione Scheda Madre" title="Scheda Madre"></a>
+                    <a href="#cpu" class="anatomy-hotspot hotspot-cpu"
+                    aria-label="Vai alla sezione CPU" title="CPU"></a>
+                    <a href="#ram1" class="anatomy-hotspot hotspot-ram"
+                    aria-label="Vai alla sezione RAM" title="RAM"></a>
+                    <a href="#gpu" class="anatomy-hotspot hotspot-gpu"
+                    aria-label="Vai alla sezione GPU" title="GPU"></a>
+                    <a href="#ssd" class="anatomy-hotspot hotspot-ssd"
+                    aria-label="Vai alla sezione SSD" title="SSD"></a>
+                    <a href="#hdd" class="anatomy-hotspot hotspot-hdd"
+                    aria-label="Vai alla sezione HDD" title="HDD"></a>
+                    <a href="#psu" class="anatomy-hotspot hotspot-psu"
+                    aria-label="Vai alla sezione Alimentatore" title="Alimentatore"></a>
+                </div>
+            </section>
+            <section class="ram" id="cpu">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">🧠︎</span>
+                            <h1>CPU</h1>
+                        </div>
+                        <span class="ram-subtitle">Central Processing Unit</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p style="font-size:25px; color:#F0EFF2">1. Cos'è la CPU</p>
+                        <p>
+                            <br>La CPU (Central Processing Unit), ovvero Unità Centrale di Elaborazione, è il componente hardware che esegue le 
+                            istruzioni dei programmi attraverso operazioni aritmetiche, logiche e di controllo.
+                            La CPU riceve dati e istruzioni, li elabora e produce risultati, collaborando con la RAM, le periferiche e 
+                            gli altri componenti del sistema.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">✓</div>
+                        <div class="ram-card-text">
+                            <h2>Le sue principali funzioni sono:</h2>
+                            <p>
+                                Esecuzione: esegue le istruzioni dei programmi.
+                                <br>Elaborazione: effettua calcoli matematici e operazioni logiche.
+                                <br>Controllo: coordina e dirige le attività dei componenti del computer.
+                                <br>Gestione dei dati: trasferisce e manipola i dati durante l'esecuzione delle istruzioni.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p style="font-size:25px; color:#F0EFF2">2. Struttura Interna Della CPU</p>
+                        <p>
+                            <br>La CPU è costituita da diversi elementi interni che collaborano tra loro.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">±</div>
+                        <div class="ram-card-text">
+                            <h2>A. ALU (Arithmetic Logic Unit)</h2>
+                            <p>
+                                È la parte della CPU che esegue le operazioni aritmetiche e logiche.
+                                Operazioni aritmetiche: addizione, sottrazione e altre operazioni matematiche.
+                                Operazioni logiche: AND, OR, NOT, XOR.
+                                Operazioni di confronto: confronta valori, ad esempio per stabilire se un numero è maggiore, minore o uguale a un altro.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">⌘</div>
+                        <div class="ram-card-text">
+                            <h2>B. CU (Control Unit)</h2>
+                            <p>
+                                È la componente che coordina il funzionamento della CPU.
+                                Legge e interpreta le istruzioni.
+                                Coordina il trasferimento dei dati.
+                                Controlla il funzionamento dell'ALU.
+                                Gestisce i segnali di controllo verso gli altri componenti.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">⌸</div>
+                        <div class="ram-card-text">
+                            <h2>C. Registri</h2>
+                            <p>
+                                I registri sono piccole memorie estremamente veloci situate all'interno della CPU, utilizzate per conservare temporaneamente dati, indirizzi e istruzioni durante l'elaborazione.
+                                Sono più veloci della RAM, ma hanno capacità molto limitata.<br><br>
+                                Alcuni registri importanti:<br><br>
+                                Registro	Funzione<br>
+                                PC (Program Counter)	Contiene l'indirizzo della prossima istruzione da eseguire.<br>
+                                IR (Instruction Register)	Contiene l'istruzione attualmente in esecuzione o da decodificare.<br>
+                                MAR (Memory Address Register)	Contiene l'indirizzo della posizione di memoria da raggiungere.<br>
+                                MDR (Memory Data Register)	Contiene temporaneamente i dati trasferiti da o verso la memoria.<br>
+                                Registri generali	Conservano temporaneamente dati e risultati intermedi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">🚀︎</div>
+                        <div class="ram-card-text">
+                            <h2>D. Cache</h2>
+                            <p>
+                                La cache è una memoria molto veloce, situata all'interno della CPU o molto vicino ad essa, che conserva i dati e le istruzioni utilizzati frequentemente.
+                                Serve a ridurre i tempi di attesa della CPU, evitando di dover recuperare continuamente dati dalla RAM, che è più lenta.<br><br>
+                                La cache è suddivisa generalmente in tre livelli:<br><br>
+                                L1	La più veloce, ma molto piccola. Solitamente è suddivisa tra cache dati e istruzioni.<br>
+                                L2	Più grande della L1, ma leggermente più lenta.<br>
+                                L3	Generalmente più grande, spesso condivisa tra più core, ma più lenta rispetto a L1 e L2.<br><br>
+                                In generale: più la cache è vicina alla CPU, più è veloce, ma minore è la
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p style="font-size:25px; color:#F0EFF2">3. Il clock della CPU</p>
+                        <p>
+                            <br>Il clock è un segnale elettronico periodico che sincronizza le operazioni della CPU.
+                            Il segnale è formato da impulsi regolari, che scandiscono il ritmo delle operazioni.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">⏱︎</div>
+                        <div class="ram-card-text">
+                            <h2>Frequenza</h2>
+                            <p>
+                                La frequenza indica il numero di cicli del clock effettuati in un secondo.
+                                Si misura in Hertz (Hz), generalmente in:
+                                MHz: milioni di cicli al secondo.
+                                GHz: miliardi di cicli al secondo.<br>
+                                Esempio: una CPU da 3 GHz ha una frequenza di 3 miliardi di cicli di clock al secondo.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="ram-visual1">
+                    <img
+                        src="images/cpu.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image1"
+                    >
+                    <div class="ram-content">
+                        <div class="ram-intro">
+                            <p style="font-size:25px; color:#F0EFF2">4. I bus della CPU</p>
+                            <p>
+                                <br>I bus sono collegamenti attraverso i quali vengono trasferiti dati, indirizzi e segnali di controllo tra CPU, RAM e altri componenti.<br>I principali sono:
+                            </p>
+                        </div>
+
+                        <div class="ram-card">
+                            <div class="ram-card-icon">📄︎</div>
+                            <div class="ram-card-text">
+                                <h2>Bus dati</h2>
+                                <p>
+                                    Trasporta i dati che devono essere trasferiti. <br>La sua larghezza, espressa in bit, indica quanti bit possono essere trasferiti contemporaneamente su quel bus.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ram-card">
+                            <div class="ram-card-icon">⌗</div>
+                            <div class="ram-card-text">
+                                <h2>Bus indirizzi</h2>
+                                <p>
+                                    Indica la posizione di memoria a cui si vuole accedere.
+                                    <br>In un sistema con un bus indirizzi di n bit, in una configurazione semplice, si possono rappresentare 2n indirizzi distinti.<br>
+                                    Esempio: con 16 bit si possono rappresentare 216=65.536 indirizzi.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ram-card">
+                            <div class="ram-card-icon">⌘</div>
+                            <div class="ram-card-text">
+                                <h2>Bus di controllo</h2>
+                                <p>
+                                    Permette di comunicare le operazioni che devono essere effettuate, come:
+                                    <br><br>1 - lettura della memoria;
+                                    <br>2 - scrittura della memoria;
+                                    <br>3 - segnali di sincronizzazione;
+                                    <br>4 - richieste e risposte tra componenti.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ram-intro">
+                            <p style="font-size:25px; color:#F0EFF2">5. Core e thread</p>
+                        </div>
+
+                        <div class="ram-card">
+                            <div class="ram-card-icon">◉</div>
+                            <div class="ram-card-text">
+                                <h2>Core (nucleo)</h2>
+                                <p>
+                                    Un core è un'unità di elaborazione presente all'interno della CPU, in grado di eseguire istruzioni.
+                                    <br>Le CPU moderne possono avere più core, permettendo di eseguire più attività contemporaneamente o in parallelo.<br>
+                                    <br>Single-core: un solo core.
+                                    <br>Dual-core: due core.
+                                    <br>Quad-core: quattro core.
+                                    <br>Octa-core: otto core.<br>
+                                    <br>Più core permettono maggiore parallelismo, soprattutto nei programmi che riescono a suddividere il lavoro in più attività indipendenti.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ram-card">
+                            <div class="ram-card-icon">⤳</div>
+                            <div class="ram-card-text">
+                                <h2>Thread (flusso)</h2>
+                                <p>
+                                    Un thread è un flusso di esecuzione di istruzioni all'interno di un processo.<br>
+                                    Una CPU può supportare più thread per core grazie a tecnologie come SMT (Simultaneous Multithreading),<br>
+                                    che permettono a un core di gestire più flussi di esecuzione.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <section class="ram" id="ram1">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">🖫</span>
+                            <h1>RAM</h1>
+                        </div>
+                        <span class="ram-subtitle">Random Access Memory</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            <strong>La RAM è la memoria di lavoro principale del computer.</strong>
+                            Contiene temporaneamente il sistema operativo, i programmi
+                            in esecuzione e i dati elaborati attivamente dalla CPU.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">✓</div>
+                        <div class="ram-card-text">
+                            <h2>Caratteristiche chiave</h2>
+                            <p>
+                                È una memoria ad <strong>accesso casuale</strong>
+                                (ogni byte è accessibile nello stesso tempo,
+                                indipendentemente dalla posizione) ed è
+                                <strong class="ram-accent">volatile</strong>
+                                (perde i dati allo spegnimento).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">◴</div>
+                        <div class="ram-card-text">
+                            <h2>Capacità e velocità</h2>
+                            <p>
+                                Si misura in Gigabyte (es. 16 GB, 32 GB)
+                                e opera a frequenze elevate (es. standard
+                                <strong class="ram-accent">DDR4</strong> o
+                                <strong class="ram-accent">DDR5</strong>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">↗</div>
+                        <div class="ram-card-text">
+                            <h2>Impatto sulle prestazioni</h2>
+                            <p>
+                                Una RAM insufficiente costringe il sistema a usare
+                                il disco come memoria virtuale
+                                (<strong class="ram-accent">paging</strong>),
+                                rallentando drasticamente il computer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/ram.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="motherboard">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">▦</span>
+                            <h1>Motherboard</h1>
+                        </div>
+                        <span class="ram-subtitle">Scheda Madre</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            <strong>La scheda madre è il circuito stampato principale (PCB)</strong> del computer che ospita, alimenta e mette in comunicazione tutti i componenti hardware del sistema.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">✓</div>
+                        <div class="ram-card-text">
+                            <h2>Componenti chiave</h2>
+                            <p>
+                                Include il <strong>socket per la CPU</strong>, gli slot per la <strong class="ram-accent">RAM</strong>, gli slot di espansione <strong class="ram-accent">PCIe</strong> (per GPU e SSD NVMe) 
+                                e i connettori di <strong class="ram-accent">alimentazione</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">❋</div>
+                        <div class="ram-card-text">
+                            <h2>Chipset e Bus</h2>
+                            <p>
+                                Il <strong class="ram-accent">chipset</strong> gestisce il flusso di dati tra processore, 
+                                memoria e periferiche attraverso canali di comunicazione chiamati <strong class="ram-accent">bus</strong>, 
+                                determinando le funzionalità e la compatibilità della scheda.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">⚙</div>
+                        <div class="ram-card-text">
+                            <h2>BIOS / UEFI</h2>
+                            <p>
+                                Contiene un <strong class="ram-accent">chip di memoria</strong> non volatile con il firmware di avvio, 
+                                incaricato di inizializzare l'hardware all'accensione e caricare il sistema operativo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/schedamadre.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="ssd">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">📼︎</span>
+                            <h1>SSD</h1>
+                        </div>
+                        <span class="ram-subtitle">Solid State Drive</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            L'<strong class="ram-accent">SSD</strong> è il dispositivo di memorizzazione di massa permanente che ha sostituito i tradizionali hard disk meccanici (HDD).
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">✓</div>
+                        <div class="ram-card-text">
+                            <h2>Tecnologia</h2>
+                            <p>
+                                Sfrutta chip di memoria flash basati su celle NAND, completamente privi di parti in movimento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">◴</div>
+                        <div class="ram-card-text">
+                            <h2>Prestazioni</h2>
+                            <p>
+                                I modelli moderni basati su protocollo NVMe e interfaccia PCIe offrono velocità di lettura e scrittura che superano i 7000 MB/s, riducendo al minimo i tempi di avvio del sistema e di caricamento delle applicazioni.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">↗</div>
+                        <div class="ram-card-text">
+                            <h2>Affidabilità e Formati</h2>
+                            <p>
+                                L'assenza di componenti meccanici li rende silenziosi, resistenti agli urti e a basso consumo energetico; 
+                                i formati più comuni sono il compatto M.2 (collegato direttamente alla scheda madre) e 
+                                il classico 2,5 pollici (con interfaccia SATA).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/ssd.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="hdd">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">💿︎</span>
+                            <h1>HDD</h1>
+                        </div>
+                        <span class="ram-subtitle">Hard Disk Drive</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            L'HDD è il dispositivo di memorizzazione di massa tradizionale di tipo magnetico e meccanico, oggi utilizzato principalmente per l'archiviazione economica di grandi volumi di dati (backup, archivi multimediali).
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">✓</div>
+                        <div class="ram-card-text">
+                            <h2>Tecnologia</h2>
+                            <p>
+                                È composto da uno o più dischi rigidi (piatti) rivestiti di materiale magnetico che ruotano ad alta velocità 
+                                (tipicamente 5400 o 7200 RPM) e da una testina meccanica che legge e scrive i dati.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">◴</div>
+                        <div class="ram-card-text">
+                            <h2>Confronto con SSD</h2>
+                            <p>
+                               Offre un costo per Gigabyte molto inferiore rispetto agli SSD, 
+                               ma è nettamente più lento (velocità intorno ai 100-200 MB/s), 
+                               più rumoroso e sensibile agli urti a causa delle parti mobili.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">↗</div>
+                        <div class="ram-card-text">
+                            <h2>Capacità e Formati</h2>
+                            <p>
+                                Raggiunge capienze molto elevate a prezzi contenuti (comunemente fino a 20 TB o oltre) e 
+                                utilizza quasi esclusivamente l'interfaccia SATA, nei formati standard da 3,5 pollici (per PC desktop e server) 
+                                e 2,5 pollici (per laptop ed esterni portatili).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/hdd.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="gpu">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">🎮︎</span>
+                            <h1>GPU</h1>
+                        </div>
+                        <span class="ram-subtitle">Graphics Processing Unit</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            La GPU è un processore specializzato nato originariamente per il rendering grafico 3D, 
+                            oggi fondamentale anche per l'intelligenza artificiale, 
+                            il machine learning e il calcolo scientifico.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">∑</div>
+                        <div class="ram-card-text">
+                            <h2>Architettura a calcolo parallelo</h2>
+                            <p>
+                                Mentre la CPU è ottimizzata per eseguire compiti sequenziali complessi con pochi core potenti, 
+                                la GPU possiede migliaia di core più semplici in grado di elaborare enormi moli di dati 
+                                in parallelo simultaneamente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">🖫</div>
+                        <div class="ram-card-text">
+                            <h2>VRAM (Video RAM)</h2>
+                            <p>
+                               Dispone di una memoria dedicata ad altissima larghezza di banda 
+                               (es. standard GDDR6 o HBM) per memorizzare texture, frame buffer e pesi dei 
+                               modelli di IA.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">↗</div>
+                        <div class="ram-card-text">
+                            <h2>Tipologie e Consumi</h2>
+                            <p>
+                                Può essere integrata direttamente nel processore (ideale per uso quotidiano e basso consumo energetico) 
+                                oppure dedicata su scheda separata tramite slot PCIe, dotata di sistemi di dissipazione dedicati 
+                                per gestire l'elevato calore generato sotto carico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/gpu.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="psu">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">🔌︎</span>
+                            <h1>PSU</h1>
+                        </div>
+                        <span class="ram-subtitle">Power Supply Unit</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            Il PSU (alimentatore) è il componente incaricato di convertire la corrente alternata (AC) proveniente dalla 
+                            rete elettrica domestica in corrente continua (DC) a basso voltaggio, necessaria per alimentare in sicurezza 
+                            tutti i componenti interni del computer.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">💪︎</div>
+                        <div class="ram-card-text">
+                            <h2>Potenza ed Efficienza</h2>
+                            <p>
+                                La capacità si misura in Watt (es. 650W, 850W) e deve coprire il fabbisogno energetico 
+                                dell'intero sistema; la certificazione 80 Plus (Bronze, Gold, Platinum) indica l'efficienza 
+                                energetica, riducendo gli sprechi e il calore prodotto.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">∿</div>
+                        <div class="ram-card-text">
+                            <h2>Modularità dei cavi</h2>
+                            <p>
+                               Può essere non modulare (cavi fissi), semi-modulare o completamente modulare (permette di collegare solo 
+                               i cavi strettamente necessari, migliorando l'ordine e il flusso d'aria nel case).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">🔒︎</div>
+                        <div class="ram-card-text">
+                            <h2>Sistemi di protezione</h2>
+                            <p>
+                                Integra circuiti di sicurezza fondamentali (es. OVP contro le sovratensioni, SCP contro i cortocircuiti) per 
+                                salvaguardare l'hardware da sbalzi di corrente e guasti elettrici.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/psu.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="io">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">⇄</span>
+                            <h1>I/O</h1>
+                        </div>
+                        <span class="ram-subtitle">Dispositivi di Input/Output</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            Sono le periferiche esterne o interne che permettono al computer di interagire 
+                            con l'utente e con l'ambiente esterno, traducendo segnali fisici in dati digitali e viceversa.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">⌨</div>
+                        <div class="ram-card-text">
+                            <h2>Dispositivi di Input (ingresso)</h2>
+                            <p>
+                                Inviano dati e comandi al computer (es. tastiera, mouse, microfono, scanner, webcam).
+                                Dispositivi di Output (uscita): Restituiscono i risultati dell'elaborazione all'utente 
+                                (es. monitor, stampante, altoparlanti, cuffie).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">🔊︎</div>
+                        <div class="ram-card-text">
+                            <h2>Dispositivi di Output (uscita)</h2>
+                            <p>
+                               Restituiscono i risultati dell'elaborazione all'utente (es. monitor, stampante, altoparlanti, cuffie).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">🔀︎</div>
+                        <div class="ram-card-text">
+                            <h2>Dispositivi misti (I/O)</h2>
+                            <p>
+                                Svolgono entrambe le funzioni contemporaneamente (es. schermi touchscreen, visori VR, schede di rete).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/io.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+            <section class="ram" id="porte">
+                <div class="ram-content">
+                    <div class="ram-header">
+                        <div class="ram-title">
+                            <span class="ram-icon">🔗︎</span>
+                            <h1>Port</h1>
+                        </div>
+                        <span class="ram-subtitle">Porte e Interfacce di Connessione</span>
+                    </div>
+
+                    <div class="ram-intro">
+                        <p>
+                            Le porte sono i punti di contatto fisici (posizionati sul 
+                            pannello posteriore della scheda madre, sulla scheda video o sulla parte 
+                            frontale del case) che permettono di collegare periferiche esterne per il 
+                            trasferimento di dati, segnali audio/video ed energia elettrica.
+                        </p>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">ψ</div>
+                        <div class="ram-card-text">
+                            <h2>Porte USB (Universal Serial Bus)</h2>
+                            <p>
+                                È lo standard universale per collegare la maggior parte delle periferiche 
+                                (tastiere, mouse, memorie esterne, stampanti). Si distingue per forma del connettore 
+                                (il classico rettangolare USB-A e il compatto reversibile USB-C) e per generazione/velocità 
+                                (es. USB 2.0, USB 3.2 fino a 20 Gbps, fino ad arrivare a USB4 e Thunderbolt 4 da 40 Gbps, che 
+                                permettono anche di trasmettere segnali video e alimentare dispositivi tramite Power Delivery).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">📺︎</div>
+                        <div class="ram-card-text">
+                            <h2>Porte Video (HDMI e DisplayPort)</h2>
+                            <p>
+                               Servono a trasmettere segnali video ad alta definizione e flussi audio digitali verso monitor, TV e 
+                               proiettori. L'HDMI (es. 2.0, 2.1) è lo standard più diffuso nell'intrattenimento domestico e nei televisori, 
+                               mentre la DisplayPort (es. 1.4, 2.1) è preferita in ambito PC gaming e professionale per il supporto a risoluzioni 
+                               elevate (4K/8K), altissime frequenze di aggiornamento (refresh rate) e tecnologie di sincronizzazione adattiva.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ram-card">
+                        <div class="ram-card-icon">🔊︎</div>
+                        <div class="ram-card-text">
+                            <h2>Porte di Rete e Audio</h2>
+                            <p>
+                                La porta Ethernet (RJ-45) consente il collegamento cablato a router e switch tramite cavi di rete, garantendo connessioni 
+                                stabili, bassa latenza e velocità elevate (tipicamente da 1 Gbps fino a 10 Gbps). Le porte Audio (Jack da 3,5 mm) — spesso 
+                                codificate a colori sul retro del PC (verde per l'uscita cuffie/casse, rosa per il microfono, azzurro per l'ingresso linea) — 
+                                gestiscono i segnali audio analogici, affiancate talvolta dall'uscita ottica digitale S/PDIF.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ram-visual">
+                    <img
+                        src="images/port.png"
+                        alt="Moduli di memoria RAM DDR5"
+                        class="ram-image"
+                    >
+                </div>
+            </section>
+        </main>
+        <footer>
+            <nav class="footerpart">
+                <a href="#" class="footerlinks">
+                    <img src="images/Untitled.png" class="footerimg">
+                    &copy; 2026 CASTEDDU. All rights reserved.
+                </a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                    <img src="images/mail1.png" class="footerimg">
+                    Contact Mail
+                </a>
+                <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                    Creator's GitHub
+                </a>
+                <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                    <img src="images/rep.png" class="footerimg">
+                    Project's Repository
+                </a>
+            </nav>
+        </footer>
+    </body>
+</html>
