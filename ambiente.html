@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema</title>
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <style>
+            .footerimg{
+                width:15px;
+                height:15px;
+            }
+            .footerlinks{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .footerpart{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                font-size:15px;
+                display:flex;
+                flex-direction:row;
+                justify-content:center;
+                gap:30px;
+                padding:10px;
+                margin-top:115px;
+                align-items:center;
+            }
+            body{
+                font-family:'Manrope', sans-serif;
+            }
+            .background{
+                background-color:#17141b;
+            }
+            .navlinks_main{
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .navlinks{
+                color:#A5A3A8;
+                text-decoration:none;
+            }
+            .Logo{
+                color:#F0EFF2;
+            }
+            .navbar{
+                display:flex;
+                flex-direction:row;
+                gap:50px;
+                padding:10px;
+                margin-top:10px;
+                align-items:center;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                position:sticky;
+                top:10px;
+                z-index: 1000;
+            }
+            .brand{
+                display:flex;
+                align-items:center;
+                gap:15px;
+            }
+            .GitHub {
+                display:flex;
+                align-items:center;
+                gap:15px;
+                margin-left:auto;
+            }
+            .navlinks {
+                display:flex;
+                align-items:center;
+                gap: 50px;
+                transition: color 0.3s ease;
+                transform: 0.3s ease;
+            }
+            .navlinks:hover {
+                color: #F0EFF2;
+            }
+            .Title{
+                font-size:72px;
+                color:#F0EFF2;
+                margin-bottom:35px;
+                margin-top:35px;
+            }
+            .first{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-left:3px;
+                margin-right:3px;
+                height:2375px;
+            }
+            .MainPageText{
+                width:40%;
+                padding-left:30px;
+            }
+            .MainPagePhoto{
+                width:60%;
+                padding-top:30px;
+            }
+            .MainPagePhoto img{
+                width:100%;
+            }
+            .UnderTitle{
+                font-size:24px;
+                color:#A5A3A8;
+            }
+            .githublogo{
+                width:30px;
+                height:30px;
+            }
+            .teamlogo{
+                width:30px;
+                height:30px;
+            }
+            .widgets {
+                display:grid;
+                grid-template-columns:repeat(2, 1fr);
+                gap:25px;
+                margin-top:35px;
+            }
+            .widget {
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                justify-content:space-between;
+                min-height:150px;
+                padding:25px;
+                background-color:#1b181e;
+                border:1px solid #39343e;
+                border-radius:8px;
+                text-decoration:none;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+            .widget h2 {
+                font-size:25px;
+                margin:0 0 15px 0;
+                color:#F0EFF2;
+            }
+            .widget p {
+                font-size:16px;
+                line-height:1.5;
+                color:#A5A3A8;
+                margin:0;
+            }
+            .widget-arrow {
+                align-self:flex-end;
+                font-size:25px;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+            .widget:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+            .widget:hover .widget-arrow {
+                transform:translateX(5px);
+            }
+            .content-text {
+                flex: 6;
+                min-width: 0;
+                color: #A5A3A8;
+                font-size: 15px;
+                line-height: 1.4;
+            }
+            #intro {
+                border-left: 3px solid #A78BFA;
+                padding-left: 18px;
+                margin-bottom: 20px;
+            }
+            .section-heading {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #F0EFF2;
+                font-size: 21px;
+                margin-top: 20px;
+                margin-bottom: 5px;
+            }
+            .section-number {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 34px;
+                height: 27px;
+                background: #302B39;
+                border-radius: 8px;
+                color: #F0EFF2;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            .content-text p {
+                margin: 7px 0;
+            }
+            .content-text ul {
+                padding-left: 35px;
+                margin: 5px 0 10px;
+            }
+            .content-text li {
+                padding-left: 3px;
+                margin-bottom: 3px;
+            }
+            .content-text strong {
+                color: #F0EFF2;
+            }
+            .architecture {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                margin: 9px 0;
+            }
+            .architecture p {
+                margin: 0;
+            }
+            .architecture-tag {
+                min-width: 60px;
+                padding: 8px 10px;
+                text-align: center;
+                border-radius: 9px;
+                font-weight: bold;
+            }
+            .cisc {
+                background: #30213D;
+                color: #D68AFF;
+            }
+            .risc {
+                background: #29264A;
+                color: #A99AFF;
+            }
+            .accent {
+                color: #B68AFF !important;
+            }
+            .inline-code {
+                display: inline-block;
+                margin-top: 5px;
+                padding: 4px 10px;
+                background: #24202B;
+                border: 1px solid #494052;
+                border-radius: 6px;
+                color: #E5B8FF;
+                font-family: Consolas, monospace;
+            }
+            .timeline {
+                position: relative;
+                margin-left: 22px;
+                padding-left: 25px;
+                border-left: 1px solid #625477;
+            }
+            .timeline-item {
+                position: relative;
+                margin: 12px 0;
+            }
+            .timeline-item::before {
+                content: "";
+                position: absolute;
+                left: -31px;
+                top: 5px;
+                width: 10px;
+                height: 10px;
+                background: #A78BFA;
+                border: 3px solid #29232F;
+                border-radius: 50%;
+            }
+            .code-editor {
+                margin-top: 10px;
+                padding: 8px 0;
+                background: #19171D;
+                border: 1px solid #665078;
+                border-radius: 10px;
+                overflow-x: auto;
+                font-family: Consolas, monospace;
+            }
+            .editor-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 5px 14px 9px;
+                margin-bottom: 5px;
+                border-bottom: 1px solid #39343E;
+                color: #A5A3A8;
+                font-size: 12px;
+            }
+            .editor-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #A78BFA;
+            }
+            .editor-menu {
+                margin-left: auto;
+                letter-spacing: 3px;
+            }
+            .code-line {
+                display: flex;
+                align-items: baseline;
+                gap: 15px;
+                padding: 3px 14px;
+                white-space: pre;
+                font-size: 13px;
+            }
+            .line-number {
+                width: 20px;
+                text-align: right;
+                color: #77717F;
+                border-right: 1px solid #39343E;
+                padding-right: 10px;
+            }
+            .code-line code {
+                color: #D8D4DE;
+            }
+            .code-purple {
+                color: #C792EA;
+            }
+            .code-blue {
+                color: #82AAFF;
+            }
+            .code-green {
+                color: #A6C77A;
+            }
+            #opcr{
+                width:95%;
+                height:95%;
+                margin-left:20px;
+            }
+            .env-intro {
+                border-left: 3px solid #A78BFA;
+                padding-left: 18px;
+                margin-bottom: 35px;
+            }
+            .env-intro p,
+            .env-section > p,
+            .env-note p,
+            .env-highlight p,
+            .env-warning p,
+            .env-summary > p {
+                color: #B9B6C0;
+                font-size: 15px;
+                line-height: 1.65;
+                margin: 0 0 15px;
+            }
+            .env-section {
+                margin-bottom: 38px;
+            }
+            .env-heading {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .env-heading h3 {
+                color: #F0EFF2;
+                font-size: 21px;
+                font-weight: 700;
+                margin: 0;
+            }
+            .env-number {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 27px;
+                height: 27px;
+                border-radius: 8px;
+                background: #A78BFA25;
+                color: #C69BFF;
+                font-size: 14px;
+                font-weight: 700;
+            }
+            .env-materials {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+                margin: 16px 0;
+            }
+            .env-material {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .env-material p {
+                color: #B9B6C0;
+                font-size: 14px;
+                line-height: 1.5;
+                margin: 0;
+            }
+            .env-material strong,
+            .env-component strong {
+                color: #D1A5FF;
+            }
+            .env-dot {
+                width: 7px;
+                height: 7px;
+                flex-shrink: 0;
+                margin-top: 7px;
+                border-radius: 50%;
+                background: #B68AFF;
+                box-shadow: 0 0 8px #A78BFA80;
+            }
+            .env-note,
+            .env-highlight {
+                border-left: 3px solid #A78BFA;
+                background: #A78BFA0C;
+                border-radius: 0 9px 9px 0;
+                padding: 14px 17px;
+                margin: 18px 0;
+            }
+            .env-note p,
+            .env-highlight p {
+                margin: 0;
+            }
+            .env-components {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .env-component {
+                display: grid;
+                grid-template-columns: 55px 1fr;
+                align-items: center;
+                gap: 15px;
+                padding: 15px 17px;
+                background: #1B181F;
+                border: 1px solid #403748;
+                border-radius: 11px;
+                transition: border-color 0.25s ease, transform 0.25s ease;
+            }
+            .env-component:hover {
+                border-color: #A78BFA;
+                transform: translateX(3px);
+            }
+            .env-component-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 45px;
+                height: 45px;
+                border: 1px solid #A78BFA70;
+                border-radius: 10px;
+                color: #C69BFF;
+                font-size: 25px;
+                text-shadow: 0 0 12px #A78BFA;
+            }
+            .env-component h4,
+            .env-impact h4,
+            .env-solution h4 {
+                color: #F0EFF2;
+                font-size: 15px;
+                font-weight: 700;
+                margin: 0 0 7px;
+            }
+            .env-component p {
+                color: #B9B6C0;
+                font-size: 13px;
+                line-height: 1.5;
+                margin: 4px 0;
+            }
+            .env-impact-list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin: 18px 0;
+            }
+            .env-impact {
+                display: flex;
+                align-items: center;
+                gap: 17px;
+                padding: 14px 17px;
+                background: #1B181F;
+                border: 1px solid #403748;
+                border-radius: 10px;
+            }
+            .env-impact-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 45px;
+                height: 45px;
+                flex-shrink: 0;
+                color: #C69BFF;
+                font-size: 27px;
+                text-shadow: 0 0 12px #A78BFA;
+            }
+            .env-impact h4 {
+                margin-bottom: 4px;
+            }
+            .env-impact p {
+                color: #B9B6C0;
+                font-size: 13px;
+                line-height: 1.5;
+                margin: 0;
+            }
+            .env-warning {
+                border: 1px solid #A78BFA70;
+                background: #A78BFA12;
+                border-radius: 10px;
+                padding: 17px;
+                margin-top: 18px;
+            }
+            .env-warning p {
+                margin: 0;
+            }
+            .env-warning strong {
+                color: #D1A5FF;
+            }
+            .env-solutions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .env-solution {
+                padding: 17px;
+                background: #1B181F;
+                border: 1px solid #403748;
+                border-radius: 11px;
+                transition: border-color 0.25s ease, transform 0.25s ease;
+            }
+            .env-solution:hover {
+                border-color: #A78BFA;
+                transform: translateY(-3px);
+            }
+            .env-solution-icon {
+                display: block;
+                color: #C69BFF;
+                font-size: 27px;
+                margin-bottom: 12px;
+                text-shadow: 0 0 12px #A78BFA;
+            }
+            .env-solution h4 {
+                min-height: 36px;
+            }
+            .env-solution p {
+                color: #B9B6C0;
+                font-size: 13px;
+                line-height: 1.5;
+                margin: 0;
+            }
+            .env-summary {
+                padding: 20px;
+                border: 1px solid #A78BFA80;
+                border-radius: 12px;
+                background: #1B181F;
+                box-shadow: 0 0 15px #A78BFA12;
+            }
+            .env-summary .env-heading {
+                margin-bottom: 18px;
+            }
+            .env-summary > p:last-child {
+                margin-bottom: 0;
+            }
+            @media (max-width: 700px) {
+                .env-solutions {
+                    grid-template-columns: 1fr;
+                }
+                .env-component {
+                    grid-template-columns: 42px 1fr;
+                    gap: 10px;
+                    padding: 12px;
+                }
+                .env-component-icon {
+                    width: 38px;
+                    height: 38px;
+                    font-size: 21px;
+                }
+                .env-heading h3 {
+                    font-size: 18px;
+                }
+            }
+            .text-img{
+                margin-right:30px;
+            }
+        </style>
+    </head>
+    <body class="background">
+        <nav class="navbar">
+            <div class="brand">
+                <a href="#">
+                    <img src="images/Untitled.png" class="teamlogo">
+                </a>
+                <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
+            </div>
+            <div class="navlinks">
+                <a href="main.html" class="navlinks">HOME PAGE</a>
+                <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+                <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+                <a href="ciclo.html" class="navlinks">CICLO</a>
+                <a href="ambiente.html" class="navlinks_main">IMPATTO SULL'AMBIENTE</a>
+                <a href="prompt.html" class="navlinks">PROMPT</a>
+                <a href="ruoli.html" class="navlinks">RUOLI</a>
+                <a href="giochi.html" class="navlinks">GIOCHI</a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+            </div>
+            <div class="GitHub">
+                <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+                <a href="https://github.com/strixxed" target="_new">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+                </a>
+            </div>
+        </nav>
+        <main>
+            <section class="first">
+                <div class="MainPageText">
+                    <p class="Title">Impatto Sull'Ambiente</p>
+
+                    <div class="UnderTitle" id="intro">
+                        <p>Il computer ha un impatto ambientale durante tutto il suo ciclo di vita: dalla produzione dei componenti, al consumo di energia durante l'utilizzo, fino allo smaltimento.</p>
+
+                        <p>L'impatto ambientale non deriva solamente dall'elettricità consumata, ma anche dall'estrazione delle materie prime, dalla produzione dei componenti, dal trasporto e dai rifiuti elettronici.</p>
+                    </div>
+
+                    <div class="env-section">
+                        <div class="env-heading">
+                            <span class="env-number">1</span>
+                            <h3>Produzione dei componenti</h3>
+                        </div>
+
+                        <p>Per costruire un computer vengono utilizzate diverse materie prime, tra cui:</p>
+
+                        <div class="env-materials">
+                            <div class="env-material">
+                                <span class="env-dot"></span>
+                                <p><strong>Silicio:</strong> utilizzato per realizzare i chip e i circuiti integrati.</p>
+                            </div>
+
+                            <div class="env-material">
+                                <span class="env-dot"></span>
+                                <p><strong>Metalli:</strong> rame, alluminio, oro e altri metalli utilizzati nei circuiti e nei collegamenti.</p>
+                            </div>
+
+                            <div class="env-material">
+                                <span class="env-dot"></span>
+                                <p><strong>Terre rare:</strong> utilizzate in alcuni componenti elettronici e magnetici.</p>
+                            </div>
+
+                            <div class="env-material">
+                                <span class="env-dot"></span>
+                                <p><strong>Plastiche:</strong> utilizzate per case, rivestimenti e parti dei componenti.</p>
+                            </div>
+                        </div>
+
+                        <div class="env-note">
+                            <p>L'estrazione e la lavorazione di queste materie prime possono provocare inquinamento del suolo e delle acque, consumo di energia, emissioni di gas serra e alterazioni degli ecosistemi.</p>
+                        </div>
+
+                        <p>La produzione dei microchip, in particolare, richiede processi industriali molto complessi, energia, acqua e sostanze chimiche.</p>
+                    </div>
+
+                    <div class="env-section">
+                        <div class="env-heading">
+                            <span class="env-number">2</span>
+                            <h3>Impatto ambientale dei singoli componenti</h3>
+                        </div>
+
+                        <div class="env-components">
+                            <div class="env-component">
+                                <div class="env-component-icon">▣</div>
+                                <div>
+                                    <h4>CPU (processore)</h4>
+                                    <p><strong>Produzione:</strong> richiede silicio, metalli, acqua ultrapura, energia e processi chimici complessi.</p>
+                                    <p><strong>Utilizzo:</strong> consuma energia elettrica e produce calore.</p>
+                                    <p><strong>Conseguenza:</strong> un processore più potente può richiedere più energia, soprattutto sotto carichi elevati, anche se le CPU moderne possono essere molto efficienti.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-component">
+                                <div class="env-component-icon">▤</div>
+                                <div>
+                                    <h4>RAM</h4>
+                                    <p><strong>Produzione:</strong> richiede materiali, energia e processi industriali.</p>
+                                    <p><strong>Utilizzo:</strong> consuma energia per mantenere i dati temporaneamente disponibili.</p>
+                                    <p><strong>Conseguenza:</strong> la produzione e lo smaltimento contribuiscono all'impatto ambientale del computer.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-component">
+                                <div class="env-component-icon">▦</div>
+                                <div>
+                                    <h4>Scheda madre (Motherboard)</h4>
+                                    <p><strong>Produzione:</strong> utilizza circuiti, rame, plastiche, metalli e componenti elettronici.</p>
+                                    <p><strong>Utilizzo:</strong> distribuisce energia e permette la comunicazione tra i componenti.</p>
+                                    <p><strong>Conseguenza:</strong> la produzione dei circuiti stampati comporta consumo di risorse e sostanze chimiche, mentre la scheda contiene materiali difficili da recuperare completamente.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-component">
+                                <div class="env-component-icon">▧</div>
+                                <div>
+                                    <h4>GPU (scheda video)</h4>
+                                    <p><strong>Produzione:</strong> richiede chip, metalli, circuiti e altri materiali.</p>
+                                    <p><strong>Utilizzo:</strong> può consumare molta energia, soprattutto durante videogiochi, rendering e calcoli intensivi.</p>
+                                    <p><strong>Conseguenza:</strong> le GPU più potenti possono aumentare il consumo elettrico e il calore prodotto dal computer.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-component">
+                                <div class="env-component-icon">▣</div>
+                                <div>
+                                    <h4>SSD e HDD</h4>
+                                    <p><strong>Produzione:</strong> richiede metalli, circuiti, materiali elettronici e, per gli HDD, componenti meccanici.</p>
+                                    <p><strong>Utilizzo:</strong> consumano energia per leggere e scrivere dati.</p>
+                                    <p><strong>Conseguenza:</strong> contribuiscono all'impatto ambientale attraverso la produzione, il consumo energetico e lo smaltimento.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-component">
+                                <div class="env-component-icon">ϟ</div>
+                                <div>
+                                    <h4>Alimentatore (PSU)</h4>
+                                    <p><strong>Produzione:</strong> richiede metalli, plastiche e componenti elettrici.</p>
+                                    <p><strong>Utilizzo:</strong> trasforma l'energia elettrica proveniente dalla rete in energia utilizzabile dal computer.</p>
+                                    <p><strong>Conseguenza:</strong> un alimentatore poco efficiente disperde più energia sotto forma di calore, aumentando il consumo elettrico.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-component">
+                                <div class="env-component-icon">✳</div>
+                                <div>
+                                    <h4>Sistema di raffreddamento</h4>
+                                    <p><strong>Produzione:</strong> utilizza metalli, plastiche e componenti elettrici.</p>
+                                    <p><strong>Utilizzo:</strong> ventole e altri sistemi di raffreddamento consumano energia.</p>
+                                    <p><strong>Conseguenza:</strong> serve a evitare il surriscaldamento, ma può aumentare il consumo energetico complessivo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="env-section">
+                        <div class="env-heading">
+                            <span class="env-number">3</span>
+                            <h3>Consumo energetico durante l'utilizzo</h3>
+                        </div>
+
+                        <p>Quando il computer è acceso, i componenti consumano energia elettrica. Il consumo varia in base alla potenza dei componenti, alle attività svolte e al tempo di utilizzo.</p>
+
+                        <p>Il consumo energetico comporta:</p>
+
+                        <div class="env-impact-list">
+                            <div class="env-impact">
+                                <span class="env-impact-icon">☁</span>
+                                <div>
+                                    <h4>Emissioni di CO₂</h4>
+                                    <p>La produzione dell'elettricità può generare emissioni di gas serra, a seconda della fonte energetica.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-impact">
+                                <span class="env-impact-icon">ϟ</span>
+                                <div>
+                                    <h4>Produzione di calore</h4>
+                                    <p>I componenti trasformano parte dell'energia elettrica in calore.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-impact">
+                                <span class="env-impact-icon">▱</span>
+                                <div>
+                                    <h4>Consumo di risorse</h4>
+                                    <p>La produzione dell'energia può richiedere combustibili, acqua e altre risorse.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="env-highlight">
+                            <p><strong>Il consumo durante l'utilizzo e la produzione del computer sono entrambi importanti:</strong> il loro peso relativo varia in base al tipo di computer, ai componenti, alla durata di utilizzo e alla fonte dell'energia.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="MainPagePhoto">
+                    <img src="images/ambiente2.png">
+                    <div class="text-img">
+                        <div class="env-section">
+                            <div class="env-heading">
+                                <span class="env-number">4</span>
+                                <h3>Rifiuti elettronici (E-waste)</h3>
+                            </div>
+
+                            <p>Quando un computer viene abbandonato o smaltito in modo scorretto, diventa un rifiuto elettronico, chiamato <strong>e-waste</strong>.</p>
+
+                            <p>Questi rifiuti contengono materiali recuperabili, ma anche sostanze che, se gestite in maniera inadeguata, possono contaminare l'ambiente.</p>
+
+                            <p>I principali problemi sono:</p>
+
+                            <div class="env-materials">
+                                <div class="env-material">
+                                    <span class="env-dot"></span>
+                                    <p><strong>Inquinamento:</strong> alcune sostanze presenti nei componenti possono contaminare suolo e acqua.</p>
+                                </div>
+
+                                <div class="env-material">
+                                    <span class="env-dot"></span>
+                                    <p><strong>Perdita di materie prime:</strong> metalli preziosi e altri materiali vengono persi se non recuperati.</p>
+                                </div>
+
+                                <div class="env-material">
+                                    <span class="env-dot"></span>
+                                    <p><strong>Accumulo di rifiuti:</strong> la sostituzione frequente dei dispositivi aumenta la quantità di rifiuti elettronici.</p>
+                                </div>
+                            </div>
+
+                            <div class="env-warning">
+                                <p><strong>I computer non devono essere smaltiti nella spazzatura comune.</strong> Devono essere portati nei centri di raccolta RAEE (Rifiuti di Apparecchiature Elettriche ed Elettroniche), per favorire il recupero dei materiali e uno smaltimento sicuro.</p>
+                            </div>
+                        </div>
+
+                        <div class="env-section">
+                            <div class="env-heading">
+                                <span class="env-number">5</span>
+                                <h3>Come ridurre l'impatto ambientale del computer</h3>
+                            </div>
+
+                            <div class="env-solutions">
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">◷</span>
+                                    <h4>Allungare la vita</h4>
+                                    <p>Evitare di sostituire il computer quando funziona ancora correttamente.</p>
+                                </div>
+
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">⚒</span>
+                                    <h4>Riparare invece di sostituire</h4>
+                                    <p>Cambiare un singolo componente quando possibile.</p>
+                                </div>
+
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">⏻</span>
+                                    <h4>Spegnere il computer</h4>
+                                    <p>Quando non viene utilizzato per periodi prolungati.</p>
+                                </div>
+
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">◈</span>
+                                    <h4>Ridurre il consumo</h4>
+                                    <p>Utilizzare modalità di risparmio energetico e spegnere il monitor quando non serve.</p>
+                                </div>
+
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">▱</span>
+                                    <h4>Scegliere componenti efficienti</h4>
+                                    <p>Acquistare dispositivi adeguati alle proprie esigenze.</p>
+                                </div>
+
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">⟳</span>
+                                    <h4>Riutilizzare</h4>
+                                    <p>Donare o ricondizionare computer ancora funzionanti.</p>
+                                </div>
+
+                                <div class="env-solution">
+                                    <span class="env-solution-icon">♻</span>
+                                    <h4>Riciclare</h4>
+                                    <p>Consegnare i dispositivi inutilizzati ai centri RAEE.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="env-summary">
+                            <div class="env-heading">
+                                <span class="env-number">6</span>
+                                <h3>Riassunto da studiare</h3>
+                            </div>
+
+                            <p><strong>L'impatto ambientale dei componenti del computer</strong> deriva principalmente dall'estrazione delle materie prime, dalla produzione, dal consumo energetico durante l'utilizzo e dallo smaltimento.</p>
+
+                            <p>La CPU, la GPU, la RAM, la scheda madre, SSD e HDD richiedono risorse ed energia per essere prodotti. Durante l'utilizzo, i componenti consumano elettricità e producono calore. Infine, quando il computer non viene più utilizzato, può diventare un rifiuto elettronico che, se smaltito in maniera scorretta, può inquinare l'ambiente.</p>
+
+                            <p>Per ridurre l'impatto ambientale è importante utilizzare il computer più a lungo, ripararlo, risparmiare energia, riutilizzare i dispositivi e riciclare correttamente i componenti attraverso i centri RAEE.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <nav class="footerpart">
+                <a href="#" class="footerlinks">
+                    <img src="images/Untitled.png" class="footerimg">
+                    &copy; 2026 CASTEDDU. All rights reserved.
+                </a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                    <img src="images/mail1.png" class="footerimg">
+                    Contact Mail
+                </a>
+                <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                    Creator's GitHub
+                </a>
+                <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                    <img src="images/rep.png" class="footerimg">
+                    Project's Repository
+                </a>
+            </nav>
+        </footer>
+    </body>
+</html>
