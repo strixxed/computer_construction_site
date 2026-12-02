@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Giochi</title>
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <style>
+            .footerimg{
+                width:15px;
+                height:15px;
+            }
+            .footerlinks{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .footerpart{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                font-size:15px;
+                display:flex;
+                flex-direction:row;
+                justify-content: center;
+                gap:30px;
+                padding:10px;
+                margin-top:115px;
+                align-items:center;
+            }
+            body{
+                font-family:'Manrope', sans-serif;
+            }
+            .background{
+                background-color:#17141b;
+            }
+            .navlinks_main{
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .navlinks{
+                color:#A5A3A8;
+                text-decoration:none;
+                transition: color 0.3s ease;
+                transform: 0.3s ease;
+            }
+            .navlinks:hover {
+                color: #F0EFF2;
+            }
+            .Logo{
+                color:#F0EFF2;
+            }
+            .navbar{
+                display:flex;
+                flex-direction:row;
+                gap:50px;
+                padding:10px;
+                margin-top:10px;
+                align-items:center;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                position:sticky;
+                top:10px;
+            }
+            .brand{
+                display:flex;
+                align-items:center;
+                gap:15px;
+            }
+            .GitHub {
+                display:flex;
+                align-items:center;
+                gap:15px;
+                margin-left:auto;
+            }
+            .navlinks {
+                display:flex;
+                align-items:center;
+                gap: 50px;
+            }
+            .Title{
+                font-size:72px;
+                color:#F0EFF2;
+            }
+            .title{
+                text-align:center;
+            }
+            .first{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+                justify-content: center;
+            }
+            .MainPageText_grigorii{
+                width:20%;
+                padding-left:15px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+            }
+            .RuoliPagePhoto{
+                width:60%;
+            }
+            .RuoliPagePhoto img{
+                width:10%;
+                height:10%;
+            }
+            .UnderTitle{
+                font-size:24px;
+                color:#A5A3A8;
+            }
+            .githublogo{
+                width:30px;
+                height:30px;
+            }
+            .teamlogo{
+                width:30px;
+                height:30px;
+            }
+            .MainPageText_paride{
+                width:20%;
+                padding-left:15px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+            }
+            .MainPageText_deluca{
+                width:20%;
+                padding-left:15px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+            }
+            .MainPageText_fontana{
+                width:20%;
+                padding-left:15px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+            }
+            .MainPageText_medizza{
+                width:20%;
+                padding-left:15px;
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+            }
+            .grigorii{
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-top:50px;
+                gap:40px;
+            }
+            .medizza{
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-top:50px;
+                gap:40px;
+            }
+            .paride{
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-top:50px;
+                gap:40px;
+            }
+            .sofie{
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-top:50px;
+                gap:40px;
+            }
+            .DeLuca{
+                border:1px solid #39343e;
+                border-radius:8px;
+                transition:0.3s ease;
+                background-color:#1b181e;
+                margin-top:50px;
+                gap:40px;
+            }
+            .grigorii:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .grigorii:hover .grigorii-arrow {
+                transform:translateX(5px);
+            }
+            .paride:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .paride:hover .paride-arrow {
+                transform:translateX(5px);
+            }
+            .DeLuca:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .DeLuca:hover .DeLuca-arrow {
+                transform:translateX(5px);
+            }
+            .sofie:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .sofie:hover .sofie-arrow {
+                transform:translateX(5px);
+            }
+            .medizza:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .medizza:hover .medizza-arrow {
+                transform:translateX(5px);
+            }
+            .grigorii{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+            }
+            .paride{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+            }
+            .medizza{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+            }
+            .DeLuca{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+            }
+            .sofie{
+                display:flex;
+                flex-direction:row;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
+            }
+            .widgets {
+                display:grid;
+                grid-template-columns:repeat(2, 1fr);
+                gap:25px;
+                margin-top:35px;
+            }
+
+            .widget {
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                justify-content:space-between;
+                min-height:150px;
+                padding:25px;
+                background-color:#1b181e;
+                border:1px solid #39343e;
+                border-radius:8px;
+                text-decoration:none;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+
+            .widget h2 {
+                font-size:25px;
+                margin:0 0 15px 0;
+                color:#F0EFF2;
+            }
+
+            .widget p {
+                font-size:16px;
+                line-height:1.5;
+                color:#A5A3A8;
+                margin:0;
+            }
+
+            .widget-arrow {
+                align-self:flex-end;
+                font-size:25px;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+
+            .widget:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .widget:hover .widget-arrow {
+                transform:translateX(5px);
+            }
+            .Title {
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                gap:20px;
+                width:fit-content;
+                margin: 50px auto 40px;
+                padding:12px 35px;
+                border:1px solid #A78BFA;
+                border-radius:50px;
+                box-shadow:0 0 15px #A78BFA40;
+            }
+
+            .Title h1 {
+                margin:0;
+                color:#F0EFF2;
+                font-size:42px;
+            }
+
+            .title-icon {
+                color:#B68AFF;
+                font-size:30px;
+                font-weight:bold;
+            }
+        </style>
+    </head>
+    <body class="background">
+        <nav class="navbar">
+            <div class="brand">
+                <a href="#">
+                    <img src="images/Untitled.png" class="teamlogo">
+                </a>
+                <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
+            </div>
+            <div class="navlinks">
+                <a href="main.html" class="navlinks">HOME PAGE</a>
+                <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+                <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+                <a href="ciclo.html" class="navlinks">CICLO</a>
+                <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+                <a href="prompt.html" class="navlinks">PROMPT</a>
+                <a href="ruoli.html" class="navlinks">RUOLI</a>
+                <a href="giochi.html" class="navlinks_main">GIOCHI</a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+            </div>
+            <div class="GitHub">
+                <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+                <a href="https://github.com/strixxed" target="_new">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+                </a>
+            </div>
+        </nav>
+        <main>
+            <section class="title">
+                <div class="Title">
+                    <span class="title-icon">:D</span>
+                    <h1>Become The Computer</h1>
+                </div>
+                <p class="UnderTitle">Capisci come pensa un computer. Un'istruzione alla volta.</p>
+            </section>
+            <section class="first">
+                <div class="widgets">
+                        <a href="autopsia.html" class="widget">
+                            <h2>CPU</h2>
+                            <p>Fetch - decode - execute</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="sis.html" class="widget">
+                            <h2>Memoria RAM</h2>
+                            <p>Memory management</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="ciclo.html" class="widget">
+                            <h2>Impatto ambientale</h2>
+                            <p>Calcola il tuo impatto ambientale</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="ambiente.html" class="widget">
+                            <h2>Impatto sull'ambiente</h2>
+                            <p>Scopri l'impatto della tecnologia
+                            sul nostro ambiente.</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="ciclo.html" class="widget">
+                            <h2>Test</h2>
+                            <p>Controlla i suoi conoscenze</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="ciclo.html" class="widget">
+                            <h2>Il ciclo del computer</h2>
+                            <p>Il percorso dal pulsante di accensione
+                            fino all'avvio.</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                    </div>
+            </section>
+        </main>
+        <footer>
+            <nav class="footerpart">
+                <a href="#" class="footerlinks">
+                    <img src="images/Untitled.png" class="footerimg">
+                    &copy; 2026 CASTEDDU. All rights reserved.
+                </a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                    <img src="images/mail1.png" class="footerimg">
+                    Contact Mail
+                </a>
+                <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                    Creator's GitHub
+                </a>
+                <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                    <img src="images/rep.png" class="footerimg">
+                    Project's Repository
+                </a>
+            </nav>
+        </footer>
+    </body>
+</html>
