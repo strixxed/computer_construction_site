@@ -56,6 +56,7 @@
                 background-color:#1b181e;
                 position:sticky;
                 top:10px;
+                z-index: 1000;
             }
             .brand{
                 display:flex;
@@ -72,6 +73,11 @@
                 display:flex;
                 align-items:center;
                 gap: 50px;
+                transition: color 0.3s ease;
+                transform: 0.3s ease;
+            }
+            .navlinks:hover {
+                color: #F0EFF2;
             }
             .Title{
                 font-size:72px;
@@ -91,6 +97,7 @@
                 border-radius:8px;
                 transition:0.3s ease;
                 background-color:#1b181e;
+                margin-left:20px;
             }
             .MainPageText_grigorii:hover {
                 border-color:#8c8795;
@@ -99,6 +106,42 @@
             }
 
             .MainPageText_grigorii:hover .MainPageText_grigorii-arrow {
+                transform:translateX(5px);
+            }
+            .MainPageText_fontana:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .MainPageText_fontana:hover .MainPageText_fontana-arrow {
+                transform:translateX(5px);
+            }
+            .MainPageText_medizza:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .MainPageText_medizza:hover .MainPageText_medizza-arrow {
+                transform:translateX(5px);
+            }
+            .MainPageText_paride:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .MainPageText_paride:hover .MainPageText_paride-arrow {
+                transform:translateX(5px);
+            }
+            .MainPageText_deluca:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .MainPageText_deluca:hover .MainPageText_deluca-arrow {
                 transform:translateX(5px);
             }
             .MainPagePhoto{
@@ -120,36 +163,81 @@
                 height:30px;
             }
             .MainPageText_paride{
-                width:20%;
+                width:50%;
                 padding-left:15px;
                 border:1px solid #39343e;
                 border-radius:8px;
                 transition:0.3s ease;
                 background-color:#1b181e;
+                margin-left:20px;
             }
             .MainPageText_deluca{
-                width:20%;
+                width:50%;
                 padding-left:15px;
                 border:1px solid #39343e;
                 border-radius:8px;
                 transition:0.3s ease;
                 background-color:#1b181e;
+                margin-right:20px;
             }
             .MainPageText_fontana{
-                width:20%;
+                width:25%;
                 padding-left:15px;
                 border:1px solid #39343e;
                 border-radius:8px;
                 transition:0.3s ease;
                 background-color:#1b181e;
+                margin-right:20px;
+                height:2536px;
             }
             .MainPageText_medizza{
-                width:20%;
+                width:25%;
                 padding-left:15px;
                 border:1px solid #39343e;
                 border-radius:8px;
                 transition:0.3s ease;
                 background-color:#1b181e;
+                height:2536px;
+            }
+            .title{
+                width:fit-content;
+                margin:25px auto;
+                padding:8px 25px;
+                text-align:center;
+            }
+            .title p {
+                margin: 0;
+                line-height: 1.2;
+            }
+            .borderw{
+                border-left:3px solid #A78BFA;
+                padding-left:18px;
+                margin-bottom:20px;
+                margin-right:25px;
+            }
+            .Title {
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                gap:20px;
+                width:fit-content;
+                margin: 50px auto 40px;
+                padding:12px 35px;
+                border:1px solid #A78BFA;
+                border-radius:50px;
+                box-shadow:0 0 15px #A78BFA40;
+            }
+
+            .Title h1 {
+                margin:0;
+                color:#F0EFF2;
+                font-size:42px;
+            }
+
+            .title-icon {
+                color:#B68AFF;
+                font-size:30px;
+                font-weight:bold;
             }
         </style>
     </head>
@@ -159,16 +247,17 @@
                 <a href="#">
                     <img src="images/Untitled.png" class="teamlogo">
                 </a>
-                <p class="navlinks_main">CASTEDDU</p>
+                <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p> 
             </div>
             <div class="navlinks">
-                <a href="main.html" class="navlinks_main">HOME PAGE</a>
+                <a href="main.html" class="navlinks">HOME PAGE</a>
                 <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
                 <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
                 <a href="ciclo.html" class="navlinks">CICLO</a>
                 <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
-                <a href="prompt.html" class="navlinks">PROMPT</a>
+                <a href="prompt.html" class="navlinks_main">PROMPT</a>
                 <a href="ruoli.html" class="navlinks">RUOLI</a>
+                <a href="giochi.html" class="navlinks">GIOCHI</a>
                 <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
             </div>
             <div class="GitHub">
@@ -180,110 +269,151 @@
         </nav>
         <main>
             <section class="title">
-                <p class="Title">Prompt utilizzati:</p>
+                <div class="Title">
+                    <span class="title-icon">&lt;/&gt;</span>
+                    <h1>Archivio di prompt AI</h1>
+                </div>
             </section>
             <section class="first">
                 <div class="MainPageText_grigorii">
-                    <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Grigorii:</p>
-                    <p><strong>Creazione di loghi e immagini</strong></p>
+                    <div class="borderw">
+                        <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Grigorii:</p>
+                        <p class="UnderTitle"><strong>Creazione di loghi e immagini</strong></p>
 
-                    <p>1. Crea un logo simile a quello della barchetta, senza filigrane e senza sfondo. Non copiarlo esattamente.</p>
-                    <p>2. Crea un'icona ICO per il nostro progetto, inserendo un elemento legato al mondo dei PC.</p>
-                    <p>3. Genera un'icona bianca di una scheda madre per il sito, con dimensioni simili a quelle di una normale emoji.</p>
-                    <p>4. Rimuovi lo sfondo dall'immagine della scheda madre, in modo da poterla inserire nel sito senza che siano visibili i quadratini dello sfondo.</p>
-                    <p>5. Ingrandisci l'immagine della scheda madre, in modo che abbia dimensioni simili a quelle delle altre icone presenti nel browser.</p>
-                    <p>6. Trova un logo bianco di GitHub con sfondo trasparente.</p>
-                    <p>7. Crea un'immagine per il sito che raffiguri un computer e i suoi componenti, in modo che possa sostituire la fotografia del processore.</p>
-                    <p>8. Imposta lo sfondo dell'immagine esattamente dello stesso colore dello sfondo del sito: <code>#1b181e</code>.</p>
-                    <p>9. Modifica lo sfondo dell'immagine del PC già creata, senza cambiare gli oggetti presenti.</p>
-                    <p>10. Correggi la differenza tra la tonalità dello sfondo dell'immagine e quella dello sfondo del sito.</p>
-                    <p>11. Rimuovi il rumore visivo dallo sfondo dell'immagine e rendilo più uniforme.</p>
-                    <p>12. Genera un'icona bianca di una busta postale senza sfondo.</p>
-                    <p>13. Rendi bianca l'icona Git fornita e imposta lo sfondo come trasparente.</p>
-                    <p>14. Fai in modo che l'icona Git non abbia assolutamente alcuno sfondo, proprio come l'icona della posta.</p>
+                        <p class="UnderTitle">1. Crea un logo simile a quello della barchetta, senza filigrane e senza sfondo. Non copiarlo esattamente.</p>
+                        <p class="UnderTitle">2. Crea un'icona ICO per il nostro progetto, inserendo un elemento legato al mondo dei PC.</p>
+                        <p class="UnderTitle">3. Genera un'icona bianca di una scheda madre per il sito, con dimensioni simili a quelle di una normale emoji.</p>
+                        <p class="UnderTitle">4. Rimuovi lo sfondo dall'immagine della scheda madre, in modo da poterla inserire nel sito senza che siano visibili i quadratini dello sfondo.</p>
+                        <p class="UnderTitle">5. Ingrandisci l'immagine della scheda madre, in modo che abbia dimensioni simili a quelle delle altre icone presenti nel browser.</p>
+                        <p class="UnderTitle">6. Trova un logo bianco di GitHub con sfondo trasparente.</p>
+                        <p class="UnderTitle">7. Crea un'immagine per il sito che raffiguri un computer e i suoi componenti, in modo che possa sostituire la fotografia del processore.</p>
+                        <p class="UnderTitle">8. Imposta lo sfondo dell'immagine esattamente dello stesso colore dello sfondo del sito: <code>#1b181e</code>.</p>
+                        <p class="UnderTitle">9. Modifica lo sfondo dell'immagine del PC già creata, senza cambiare gli oggetti presenti.</p>
+                        <p class="UnderTitle">10. Correggi la differenza tra la tonalità dello sfondo dell'immagine e quella dello sfondo del sito.</p>
+                        <p class="UnderTitle">11. Rimuovi il rumore visivo dallo sfondo dell'immagine e rendilo più uniforme.</p>
+                        <p class="UnderTitle">12. Genera un'icona bianca di una busta postale senza sfondo.</p>
+                        <p class="UnderTitle">13. Rendi bianca l'icona Git fornita e imposta lo sfondo come trasparente.</p>
+                        <p class="UnderTitle">14. Fai in modo che l'icona Git non abbia assolutamente alcuno sfondo, proprio come l'icona della posta.</p>
 
-                    <p><strong>2. HTML e CSS — Struttura del sito</strong></p>
+                        <p class="UnderTitle"><strong>2. HTML e CSS — Struttura del sito</strong></p>
 
-                    <p>15. Spiega come posizionare correttamente le sezioni del sito rispetto tra loro, utilizzando i pixel.</p>
-                    <p>16. Mostra come posizionare una sezione di testo a sinistra e un'immagine a destra.</p>
-                    <p>17. Spiega come avvicinare il testo all'immagine nel primo caso e l'immagine al testo nel secondo.</p>
-                    <p>18. Spiega come spostare il link "Visit Our GitHub" all'estrema destra della barra di navigazione.</p>
-                    <p>19. Mostra come correggere la visualizzazione di un'immagine che, invece della fotografia, mostra l'icona di un'immagine non disponibile.</p>
-                    <p>20. Spiega come impostare un collegamento <code>href</code> da aprire quando si clicca su un'immagine.</p>
-                    <p>21. Spiega come aggiungere l'icona del sito accanto al titolo della scheda del browser.</p>
-                    <p>22. Consiglia le dimensioni dei caratteri più adatte per Title e UnderTitle.</p>
-                    <p>23. Spiega come spostare Title e UnderTitle più in alto, per lasciare più spazio ai widget.</p>
-                    <p>24. Mostra come aggiungere lo stesso margine sinistro a Title e UnderTitle, come quello della barra di navigazione.</p>
-                    <p>25. Spiega come aggiungere quattro widget con titoli, descrizioni, bordi e collegamenti ad altre pagine.</p>
-                    <p>26. Mostra come posizionare correttamente i quattro widget nell'area in cui inizialmente si trovavano i quadrati bianchi.</p>
-                    <p>27. Spiega come allineare il footer al centro della pagina.</p>
-                    <p>28. Mostra come disporre i link del footer su un'unica riga, insieme alle immagini, aggiungendo uno spazio tra di essi.</p>
-                    <p>29. Spiega come posizionare i link direttamente accanto alle rispettive icone.</p>
-                    <p>30. Mostra come spostare il footer verso il fondo della pagina utilizzando un margine superiore.</p>
-                    <p>31. Spiega come aggiungere un bordo intorno alla Navigation Bar e se sia opportuno utilizzarlo.</p>
+                        <p class="UnderTitle">15. Spiega come posizionare correttamente le sezioni del sito rispetto tra loro, utilizzando i pixel.</p>
+                        <p class="UnderTitle">16. Mostra come posizionare una sezione di testo a sinistra e un'immagine a destra.</p>
+                        <p class="UnderTitle">17. Spiega come avvicinare il testo all'immagine nel primo caso e l'immagine al testo nel secondo.</p>
+                        <p class="UnderTitle">18. Spiega come spostare il link "Visit Our GitHub" all'estrema destra della barra di navigazione.</p>
+                        <p class="UnderTitle">19. Mostra come correggere la visualizzazione di un'immagine che, invece della fotografia, mostra l'icona di un'immagine non disponibile.</p>
+                        <p class="UnderTitle">20. Spiega come impostare un collegamento <code>href</code> da aprire quando si clicca su un'immagine.</p>
+                        <p class="UnderTitle">21. Spiega come aggiungere l'icona del sito accanto al titolo della scheda del browser.</p>
+                        <p class="UnderTitle">22. Consiglia le dimensioni dei caratteri più adatte per Title e UnderTitle.</p>
+                        <p class="UnderTitle">23. Spiega come spostare Title e UnderTitle più in alto, per lasciare più spazio ai widget.</p>
+                        <p class="UnderTitle">24. Mostra come aggiungere lo stesso margine sinistro a Title e UnderTitle, come quello della barra di navigazione.</p>
+                        <p class="UnderTitle">25. Spiega come aggiungere quattro widget con titoli, descrizioni, bordi e collegamenti ad altre pagine.</p>
+                        <p class="UnderTitle">26. Mostra come posizionare correttamente i quattro widget nell'area in cui inizialmente si trovavano i quadrati bianchi.</p>
+                        <p class="UnderTitle">27. Spiega come allineare il footer al centro della pagina.</p>
+                        <p class="UnderTitle">28. Mostra come disporre i link del footer su un'unica riga, insieme alle immagini, aggiungendo uno spazio tra di essi.</p>
+                        <p class="UnderTitle">29. Spiega come posizionare i link direttamente accanto alle rispettive icone.</p>
+                        <p class="UnderTitle">30. Mostra come spostare il footer verso il fondo della pagina utilizzando un margine superiore.</p>
+                        <p class="UnderTitle">31. Spiega come aggiungere un bordo intorno alla Navigation Bar e se sia opportuno utilizzarlo.</p>
 
-                    <p><strong>3. GitHub e README</strong></p>
+                        <p class="UnderTitle"><strong>3. GitHub e README</strong></p>
 
-                    <p>32. Spiega come mandare il testo a capo nel README su GitHub.</p>
-                    <p>33. Raccogli tutti i prompt che ho scritto in questa chat e inseriscili in un unico elenco.</p>
+                        <p class="UnderTitle">32. Spiega come mandare il testo a capo nel README su GitHub.</p>
+                        <p class="UnderTitle">33. Raccogli tutti i prompt che ho scritto in questa chat e inseriscili in un unico elenco.</p>
 
-                    <p><strong>4. Domande aggiuntive sul progetto</strong></p>
+                        <p class="UnderTitle"><strong>4. Domande aggiuntive sul progetto</strong></p>
 
-                    <p>34. Aiutami a capire come posizionare le sezioni del sito tramite CSS.</p>
-                    <p>35. Consigliami come migliorare il design della barra di navigazione.</p>
-                    <p>36. Consigliami come migliorare il design del footer.</p>
-                    <p>37. Confronta due versioni del design del sito e scegli quella più adatta.</p>
-                    <p>38. Consigliami quale versione della barra di navigazione sia migliore: con o senza bordo.</p>
+                        <p class="UnderTitle">34. Aiutami a capire come posizionare le sezioni del sito tramite CSS.</p>
+                        <p class="UnderTitle">35. Consigliami come migliorare il design della barra di navigazione.</p>
+                        <p class="UnderTitle">36. Consigliami come migliorare il design del footer.</p>
+                        <p class="UnderTitle">37. Confronta due versioni del design del sito e scegli quella più adatta.</p>
+                        <p class="UnderTitle">38. Consigliami quale versione della barra di navigazione sia migliore: con o senza bordo.</p>
+                    </div>
+                </div>
+                <div class="MainPageText_medizza">
+                    <div class="borderw">
+                        <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Medizza:</p>
+                        <p class="UnderTitle"><strong>Creazione di loghi e immagini</strong></p>
+
+                        <p class="UnderTitle">1. Crea un logo simile a quello della barchetta, senza filigrane e senza sfondo. Non copiarlo esattamente.</p>
+                        <p class="UnderTitle">2. Crea un'icona ICO per il nostro progetto, inserendo un elemento legato al mondo dei PC.</p>
+                        <p class="UnderTitle">3. Genera un'icona bianca di una scheda madre per il sito, con dimensioni simili a quelle di una normale emoji.</p>
+                        <p class="UnderTitle">4. Rimuovi lo sfondo dall'immagine della scheda madre, in modo da poterla inserire nel sito senza che siano visibili i quadratini dello sfondo.</p>
+                        <p class="UnderTitle">5. Ingrandisci l'immagine della scheda madre, in modo che abbia dimensioni simili a quelle delle altre icone presenti nel browser.</p>
+                        <p class="UnderTitle">6. Trova un logo bianco di GitHub con sfondo trasparente.</p>
+                        <p class="UnderTitle">7. Crea un'immagine per il sito che raffiguri un computer e i suoi componenti, in modo che possa sostituire la fotografia del processore.</p>
+                        <p class="UnderTitle">8. Imposta lo sfondo dell'immagine esattamente dello stesso colore dello sfondo del sito: <code>#1b181e</code>.</p>
+                        <p class="UnderTitle">9. Modifica lo sfondo dell'immagine del PC già creata, senza cambiare gli oggetti presenti.</p>
+                        <p class="UnderTitle">10. Correggi la differenza tra la tonalità dello sfondo dell'immagine e quella dello sfondo del sito.</p>
+                        <p class="UnderTitle">11. Rimuovi il rumore visivo dallo sfondo dell'immagine e rendilo più uniforme.</p>
+                        <p class="UnderTitle">12. Genera un'icona bianca di una busta postale senza sfondo.</p>
+                        <p class="UnderTitle">13. Rendi bianca l'icona Git fornita e imposta lo sfondo come trasparente.</p>
+                        <p class="UnderTitle">14. Fai in modo che l'icona Git non abbia assolutamente alcuno sfondo, proprio come l'icona della posta.</p>
+                    </div>
+                </div>
+                <div class="MainPageText_fontana">
+                    <div class="borderw">
+                        <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Fontana:</p>
+                        <p class="UnderTitle"><strong>Creazione di loghi e immagini</strong></p>
+
+                        <p class="UnderTitle">1. Crea un logo simile a quello della barchetta, senza filigrane e senza sfondo. Non copiarlo esattamente.</p>
+                        <p class="UnderTitle">2. Crea un'icona ICO per il nostro progetto, inserendo un elemento legato al mondo dei PC.</p>
+                        <p class="UnderTitle">3. Genera un'icona bianca di una scheda madre per il sito, con dimensioni simili a quelle di una normale emoji.</p>
+                        <p class="UnderTitle">4. Rimuovi lo sfondo dall'immagine della scheda madre, in modo da poterla inserire nel sito senza che siano visibili i quadratini dello sfondo.</p>
+                        <p class="UnderTitle">5. Ingrandisci l'immagine della scheda madre, in modo che abbia dimensioni simili a quelle delle altre icone presenti nel browser.</p>
+                        <p class="UnderTitle">6. Trova un logo bianco di GitHub con sfondo trasparente.</p>
+                        <p class="UnderTitle">7. Crea un'immagine per il sito che raffiguri un computer e i suoi componenti, in modo che possa sostituire la fotografia del processore.</p>
+                        <p class="UnderTitle">8. Imposta lo sfondo dell'immagine esattamente dello stesso colore dello sfondo del sito: <code>#1b181e</code>.</p>
+                        <p class="UnderTitle">9. Modifica lo sfondo dell'immagine del PC già creata, senza cambiare gli oggetti presenti.</p>
+                        <p class="UnderTitle">10. Correggi la differenza tra la tonalità dello sfondo dell'immagine e quella dello sfondo del sito.</p>
+                        <p class="UnderTitle">11. Rimuovi il rumore visivo dallo sfondo dell'immagine e rendilo più uniforme.</p>
+                        <p class="UnderTitle">12. Genera un'icona bianca di una busta postale senza sfondo.</p>
+                        <p class="UnderTitle">13. Rendi bianca l'icona Git fornita e imposta lo sfondo come trasparente.</p>
+                        <p class="UnderTitle">14. Fai in modo che l'icona Git non abbia assolutamente alcuno sfondo, proprio come l'icona della posta.</p>
+                    </div>
                 </div>
             </section>
             <section class="first">
                 <div class="MainPageText_paride">
-                    <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Paride:</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">DeLuca (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Fontana (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Paride (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Medizza (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                </div>
-                <div class="MainPageText_fontana">
-                    <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Fontana:</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">DeLuca (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Fontana (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Paride (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Medizza (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                </div>
-                <div class="MainPageText_medizza">
-                    <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Medizza:</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">DeLuca (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Fontana (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Paride (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Medizza (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
+                    <div class="borderw">
+                        <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">Paride:</p>
+                        <p class="UnderTitle"><strong>Creazione di loghi e immagini</strong></p>
+
+                        <p class="UnderTitle">1. Crea un logo simile a quello della barchetta, senza filigrane e senza sfondo. Non copiarlo esattamente.</p>
+                        <p class="UnderTitle">2. Crea un'icona ICO per il nostro progetto, inserendo un elemento legato al mondo dei PC.</p>
+                        <p class="UnderTitle">3. Genera un'icona bianca di una scheda madre per il sito, con dimensioni simili a quelle di una normale emoji.</p>
+                        <p class="UnderTitle">4. Rimuovi lo sfondo dall'immagine della scheda madre, in modo da poterla inserire nel sito senza che siano visibili i quadratini dello sfondo.</p>
+                        <p class="UnderTitle">5. Ingrandisci l'immagine della scheda madre, in modo che abbia dimensioni simili a quelle delle altre icone presenti nel browser.</p>
+                        <p class="UnderTitle">6. Trova un logo bianco di GitHub con sfondo trasparente.</p>
+                        <p class="UnderTitle">7. Crea un'immagine per il sito che raffiguri un computer e i suoi componenti, in modo che possa sostituire la fotografia del processore.</p>
+                        <p class="UnderTitle">8. Imposta lo sfondo dell'immagine esattamente dello stesso colore dello sfondo del sito: <code>#1b181e</code>.</p>
+                        <p class="UnderTitle">9. Modifica lo sfondo dell'immagine del PC già creata, senza cambiare gli oggetti presenti.</p>
+                        <p class="UnderTitle">10. Correggi la differenza tra la tonalità dello sfondo dell'immagine e quella dello sfondo del sito.</p>
+                        <p class="UnderTitle">11. Rimuovi il rumore visivo dallo sfondo dell'immagine e rendilo più uniforme.</p>
+                        <p class="UnderTitle">12. Genera un'icona bianca di una busta postale senza sfondo.</p>
+                        <p class="UnderTitle">13. Rendi bianca l'icona Git fornita e imposta lo sfondo come trasparente.</p>
+                        <p class="UnderTitle">14. Fai in modo che l'icona Git non abbia assolutamente alcuno sfondo, proprio come l'icona della posta.</p>
+                    </div>
                 </div>
                 <div class="MainPageText_deluca">
-                    <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">DeLuca:</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">DeLuca (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Fontana (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Paride (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
-                    <p class="UnderTitle">Medizza (autopsia del PC)</p>
-                    <p class="UnderTitle">ehjskehgksehgkjse<br>oweuhugsebnosie<br>eosuiebnoisebnio<br>seonboisenbo</p>
+                    <div class="borderw">
+                        <p class="UnderTitle" style="color:#F0EFF2; font-size:30px">DeLuca:</p>
+                        <p class="UnderTitle"><strong>Creazione di loghi e immagini</strong></p>
+
+                        <p class="UnderTitle">1. Crea un logo simile a quello della barchetta, senza filigrane e senza sfondo. Non copiarlo esattamente.</p>
+                        <p class="UnderTitle">2. Crea un'icona ICO per il nostro progetto, inserendo un elemento legato al mondo dei PC.</p>
+                        <p class="UnderTitle">3. Genera un'icona bianca di una scheda madre per il sito, con dimensioni simili a quelle di una normale emoji.</p>
+                        <p class="UnderTitle">4. Rimuovi lo sfondo dall'immagine della scheda madre, in modo da poterla inserire nel sito senza che siano visibili i quadratini dello sfondo.</p>
+                        <p class="UnderTitle">5. Ingrandisci l'immagine della scheda madre, in modo che abbia dimensioni simili a quelle delle altre icone presenti nel browser.</p>
+                        <p class="UnderTitle">6. Trova un logo bianco di GitHub con sfondo trasparente.</p>
+                        <p class="UnderTitle">7. Crea un'immagine per il sito che raffiguri un computer e i suoi componenti, in modo che possa sostituire la fotografia del processore.</p>
+                        <p class="UnderTitle">8. Imposta lo sfondo dell'immagine esattamente dello stesso colore dello sfondo del sito: <code>#1b181e</code>.</p>
+                        <p class="UnderTitle">9. Modifica lo sfondo dell'immagine del PC già creata, senza cambiare gli oggetti presenti.</p>
+                        <p class="UnderTitle">10. Correggi la differenza tra la tonalità dello sfondo dell'immagine e quella dello sfondo del sito.</p>
+                        <p class="UnderTitle">11. Rimuovi il rumore visivo dallo sfondo dell'immagine e rendilo più uniforme.</p>
+                        <p class="UnderTitle">12. Genera un'icona bianca di una busta postale senza sfondo.</p>
+                        <p class="UnderTitle">13. Rendi bianca l'icona Git fornita e imposta lo sfondo come trasparente.</p>
+                        <p class="UnderTitle">14. Fai in modo che l'icona Git non abbia assolutamente alcuno sfondo, proprio come l'icona della posta.</p>
+                    </div>
                 </div>
             </section>
         </main>
@@ -291,7 +421,7 @@
             <nav class="footerpart">
                 <a href="#" class="footerlinks">
                     <img src="images/Untitled.png" class="footerimg">
-                    &copy; 2026 OOO"Nenaebalovo". All rights reserved.
+                    &copy; 2026 CASTEDDU. All rights reserved.
                 </a>
                 <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
                     <img src="images/mail1.png" class="footerimg">
