@@ -1,748 +1,258 @@
 <!DOCTYPE html>
-
-<head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="images/favicon.png">
-
-    <title>Simulatore Cpu</title>
-
-    <style>
-
-        :root {
-            --bg: #17141b;
-            --panel: #1e1a23;
-            --panel-2: #24202b;
-            --border: #39343e;
-            --text: #f0eff2;
-            --muted: #aaa5b2;
-            --purple: #b68aff;
-            --blue: #72baff;
-            --green: #67d99a;
-            --red: #ff777f;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 0 8px 60px;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Manrope, "Segoe UI", Arial, sans-serif;
-        }
-
-        .app {
-            margin: 0 750px;
-        }
-
-        h1 {
-            margin: 0 0 8px;
-            font-size: clamp(30px, 5vw, 44px);
-        }
-
-        h2 {
-            margin: 0;
-            font-size: 21px;
-        }
-
-        p {
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        button, input {
-            font: inherit;
-        }
-
-        .topline,
-        .stage,
-        .register,
-        .task-box {
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: var(--panel);
-        }
-        .panel{
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: var(--panel);
-            width:900px;
-        }
-
-
-        .topline {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 16px;
-            padding: 18px 20px;
-            margin: 0px 0;
-            height:150px;
-        }
-
-        .level-label {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .level-number {
-            display: block;
-            color: var(--purple);
-            font-size: 25px;
-            font-weight: 800;
-            margin-top: 3px;
-        }
-
-        .mode-switch {
-            display: flex;
-            gap: 8px;
-            padding: 5px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: #141117;
-        }
-
-        button {
-            cursor: pointer;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 10px 15px;
-            color: var(--text);
-            background: var(--panel-2);
-            transition: .2s ease;
-        }
-
-        button:hover {
-            border-color: var(--purple);
-        }
-
-        button:disabled {
-            opacity: .4;
-            cursor: not-allowed;
-        }
-
-        .mode-switch button {
-            border: 0;
-            border-radius: 999px;
-            background: transparent;
-            color: var(--muted);
-        }
-
-        .mode-switch button.active {
-            background: var(--purple);
-            color: #17121e;
-            font-weight: 800;
-        }
-
-        .cycle {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-        .cycle div{
-            width:291px;
-        }
-
-        .stage {
-            padding: 18px;
-            text-align: center;
-            opacity: .58;
-            transition: .2s ease;
-        }
-
-        .stage.active {
-            opacity: 1;
-            border-color: var(--purple);
-            box-shadow: 0 0 0 1px #b68aff22;
-        }
-
-        .stage.done {
-            opacity: 1;
-            border-color: #477d60;
-        }
-
-        .stage .step {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .stage strong {
-            display: block;
-            margin: 7px 0;
-            font-size: 20px;
-        }
-
-        .fetch strong {
-            color: var(--purple);
-        }
-
-        .decode strong {
-            color: var(--blue);
-        }
-
-        .execute strong {
-            color: var(--green);
-        }
-
-        .stage small {
-            color: var(--muted);
-        }
-
-        .panel {
-            padding: 24px;
-        }
-
-        .section-kicker {
-            color: var(--muted);
-            font-size: 13px;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            margin-bottom: 9px;
-            margin-top:50px;
-            margin-right:20px;
-            margin-left:20px;
-        }
-
-        .instruction {
-            color: var(--purple);
-            font-size: clamp(28px, 5vw, 42px);
-            font-weight: 800;
-            letter-spacing: .04em;
-            margin: 8px 0 12px;
-            overflow-wrap: anywhere;
-        }
-
-        .binary {
-            color: var(--blue);
-            font-family: Consolas, monospace;
-            font-size: clamp(17px, 3vw, 25px);
-            letter-spacing: .12em;
-            line-height: 1.7;
-        }
-
-        .registers {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin: 18px 0 26px;
-        }
-
-        .register {
-            padding: 16px;
-        }
-
-        .register span {
-            display: block;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .register strong {
-            display: block;
-            margin-top: 5px;
-            font-size: 29px;
-        }
-
-        .question {
-            margin: 24px 0 12px;
-            font-weight: 700;
-        }
-
-        .choices {
-            display: grid;
-            gap: 9px;
-        }
-
-        .choice {
-            text-align: left;
-            padding: 13px 15px;
-            background: #19151e;
-        }
-
-        .choice.selected {
-            border-color: var(--blue);
-        }
-
-        .choice.correct {
-            border-color: var(--green);
-            background: #183024;
-        }
-
-        .choice.wrong {
-            border-color: var(--red);
-            background: #321d24;
-        }
-
-        .execute-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        input {
-            min-width: 0;
-            flex: 1;
-            padding: 12px 14px;
-            color: var(--text);
-            background: #141117;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: var(--purple);
-        }
-
-        .primary {
-            background: var(--purple);
-            border-color: var(--purple);
-            color: #17121e;
-            font-weight: 800;
-        }
-
-        .feedback {
-            min-height: 26px;
-            margin-top: 14px;
-            font-weight: 700;
-        }
-
-        .feedback.good {
-            color: var(--green);
-        }
-
-        .feedback.bad {
-            color: var(--red);
-        }
-
-        .bottom-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-top: 18px;
-        }
-
-        .hint {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-        .footerimg{
-            width:15px;
-            height:15px;
-        }
-        .footerlinks{
-            font-family:'Manrope', sans-serif;
-            color:#F0EFF2;
-            text-decoration:none;
-        }
-        .footerpart{
-            font-family:'Manrope', sans-serif;
-            color:#F0EFF2;
-            font-size:15px;
-            display:flex;
-            flex-direction:row;
-            justify-content:center;
-            gap:30px;
-            padding:10px;
-            margin-top:115px;
-            align-items:center;
-        }
-        body{
-            font-family:'Manrope', sans-serif;
-        }
-        .background{
-            background-color:#17141b;
-        }
-        .navlinks_main{
-            color:#F0EFF2;
-            text-decoration:none;
-        }
-        .navlinks{
-            color:#A5A3A8;
-            text-decoration:none;
-        }
-        .Logo{
-            color:#F0EFF2;
-        }
-        .navbar{
-            display:flex;
-            flex-direction:row;
-            gap:50px;
-            padding:10px;
-            margin-top:10px;
-            align-items:center;
-            border:1px solid #39343e;
-            border-radius:8px;
-            transition:0.3s ease;
-            background-color:#1b181e;
-        }
-        .brand{
-            display:flex;
-            align-items:center;
-            gap:15px;
-        }
-        .GitHub {
-            display:flex;
-            align-items:center;
-            gap:15px;
-            margin-left:auto;
-        }
-        .navlinks {
-            display:flex;
-            align-items:center;
-            gap: 50px;
-            transition: color 0.3s ease;
-            transform: 0.3s ease;
-        }
-        .navlinks:hover {
-            color: #F0EFF2;
-        }
-        .Title{
-            font-size:72px;
-            color:#F0EFF2;
-        }
-        .first{
-            display:flex;
-            flex-direction:row;
-            align-items:flex-start;
-            margin-top:50px;
-            gap:40px;
-            
-        }
-        .MainPageText{
-            width:40%;
-            padding-left:15px;
-        }
-        .MainPagePhoto{
-            width:60%;
-        }
-        .MainPagePhoto img{
-            width:100%;
-        }
-        .UnderTitle{
-            font-size:24px;
-            color:#A5A3A8;
-            border-left:3px solid #A78BFA;
-            padding-left:18px;
-            margin-bottom:20px;
-            margin-right:25px;
-        }
-        .githublogo{
-            width:30px;
-            height:30px;
-        }
-        .teamlogo{
-            width:30px;
-            height:30px;
-        }
-        .widgets {
-            display:grid;
-            grid-template-columns:repeat(2, 1fr);
-            gap:25px;
-            margin-top:90px;
-        }
-
-        .widget {
-            position:relative;
-            display:flex;
-            flex-direction:column;
-            justify-content:space-between;
-            min-height:150px;
-            padding:25px;
-            background-color:#1b181e;
-            border:1px solid #39343e;
-            border-radius:8px;
-            text-decoration:none;
-            color:#F0EFF2;
-            transition:0.3s ease;
-        }
-
-        .widget h2 {
-            font-size:25px;
-            margin:0 0 15px 0;
-            color:#F0EFF2;
-        }
-
-        .widget p {
-            font-size:16px;
-            line-height:1.5;
-            color:#A5A3A8;
-            margin:0;
-        }
-
-        .widget-arrow {
-            align-self:flex-end;
-            font-size:25px;
-            color:#F0EFF2;
-            transition:0.3s ease;
-        }
-
-        .widget:hover {
-            border-color:#8c8795;
-            background-color:#211d25;
-            transform:translateY(-4px);
-        }
-
-        .widget:hover .widget-arrow {
-            transform:translateX(5px);
-        }
-
-        .first{
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Dentro il computer</title>
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <style>
+            .footerimg{
+                width:15px;
+                height:15px;
+            }
+            .footerlinks{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .footerpart{
+                font-family:'Manrope', sans-serif;
+                color:#F0EFF2;
+                font-size:15px;
                 display:flex;
-                flex-direction:column;
+                flex-direction:row;
+                justify-content:center;
+                gap:30px;
+                padding:10px;
+                margin-top:115px;
                 align-items:center;
-                margin-top:50px;
-                gap:40px;
+            }
+            body{
+                font-family:'Manrope', sans-serif;
+            }
+            .background{
+                background-color:#17141b;
+            }
+            .navlinks_main{
+                color:#F0EFF2;
+                text-decoration:none;
+            }
+            .Logo{
+                color:#F0EFF2;
+            }
+            .navbar{
+                display:flex;
+                flex-direction:row;
+                gap:50px;
+                padding:10px;
+                margin-top:10px;
+                align-items:center;
                 border:1px solid #39343e;
                 border-radius:8px;
                 transition:0.3s ease;
                 background-color:#1b181e;
-                margin-left:3px;
-                margin-right:3px;
-                height:1315px;
-                width:1000px;
-                align-content:center;
             }
-            .Title {
+            .brand{
                 display:flex;
                 align-items:center;
-                justify-content:center;
-                gap:20px;
-                width:fit-content;
-                margin: 50px auto 0px;
-                padding:12px 35px;
-                border:1px solid #A78BFA;
-                border-radius:50px;
-                box-shadow:0 0 15px #A78BFA40;
+                gap:15px;
             }
-
-            .Title h1 {
-                margin:0;
+            .GitHub {
+                display:flex;
+                align-items:center;
+                gap:15px;
+                margin-left:auto;
+            }
+            .navlinks{
+                color:#A5A3A8;
+                text-decoration:none;
+            }
+            .navlinks {
+                display:flex;
+                align-items:center;
+                gap: 50px;
+                transition: color 0.3s ease;
+                transform: 0.3s ease;
+            }
+            .navlinks:hover {
+                color: #F0EFF2;
+            }
+            .Title{
+                font-size:72px;
                 color:#F0EFF2;
-                font-size:42px;
             }
-
-            .title-icon {
-                color:#B68AFF;
-                font-size:30px;
-                font-weight:bold;
-            }
-            .anatomy-description {
-                margin-bottom:45px;
-                border-left:3px solid #A78BFA;
-            }
-            .anatomy-description p {
-                color: #B9B6C8;
-                font-size: clamp(19px, 1.7vw, 27px);
-                line-height: 1.5;
-                margin: 5px 15px;
-                margin-right:237px;
-            }
-            .ll2{
-                display: flex;
+            .first{
+                display:flex;
                 flex-direction:row;
-                align-items: flex-start;
-                justify-content: center;
+                align-items:flex-start;
+                margin-top:50px;
+                gap:40px;
             }
-    </style>
-</head>
+            .MainPageText{
+                width:40%;
+                padding-left:15px;
+            }
+            .MainPagePhoto{
+                width:60%;
+            }
+            .MainPagePhoto img{
+                width:100%;
+            }
+            .UnderTitle{
+                font-size:24px;
+                color:#A5A3A8;
+                border-left:3px solid #A78BFA;
+                padding-left:18px;
+                margin-bottom:20px;
+                margin-right:25px;
+            }
+            .githublogo{
+                width:30px;
+                height:30px;
+            }
+            .teamlogo{
+                width:30px;
+                height:30px;
+            }
+            .widgets {
+                display:grid;
+                grid-template-columns:repeat(2, 1fr);
+                gap:25px;
+                margin-top:90px;
+            }
 
-<body>
-    <nav class="navbar">
-        <div class="brand">
-            <a href="#">
-                <img src="images/Untitled.png" class="teamlogo">
-            </a>
-            <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
-        </div>
-        <div class="navlinks">
-            <a href="main.html" class="navlinks">HOME PAGE</a>
-            <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
-            <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
-            <a href="ciclo.html" class="navlinks">CICLO</a>
-            <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
-            <a href="prompt.html" class="navlinks">PROMPT</a>
-            <a href="ruoli.html" class="navlinks">RUOLI</a>
-            <a href="giochi.html" class="navlinks_main">GIOCHI</a>
-            <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
-        </div>
-        <div class="GitHub">
-            <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
-            <a href="https://github.com/strixxed" target="_new">
-                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
-            </a>
-        </div>
-    </nav>
-    <main class="app">
-       <section class="first">
-            <div class="Title">
-                <span class="title-icon">&lt;/&gt;</span>
-                <h1>Simulatore Della CPU</h1>
+            .widget {
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                justify-content:space-between;
+                min-height:150px;
+                padding:25px;
+                background-color:#1b181e;
+                border:1px solid #39343e;
+                border-radius:8px;
+                text-decoration:none;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+
+            .widget h2 {
+                font-size:25px;
+                margin:0 0 15px 0;
+                color:#F0EFF2;
+            }
+
+            .widget p {
+                font-size:16px;
+                line-height:1.5;
+                color:#A5A3A8;
+                margin:0;
+                border-left:3px solid #A78BFA;
+                padding-left:18px;
+                margin-bottom:20px;
+                margin-right:25px;
+            }
+
+            .widget-arrow {
+                align-self:flex-end;
+                font-size:25px;
+                color:#F0EFF2;
+                transition:0.3s ease;
+            }
+
+            .widget:hover {
+                border-color:#8c8795;
+                background-color:#211d25;
+                transform:translateY(-4px);
+            }
+
+            .widget:hover .widget-arrow {
+                transform:translateX(5px);
+            }
+            .smile{
+                display:flex;
+                flex-direction:row;
+
+            }
+        </style>
+    </head>
+    <body class="background">
+        <nav class="navbar">
+            <div class="brand">
+                <a href="#">
+                    <img src="images/Untitled.png" class="teamlogo">
+                </a>
+                <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
             </div>
-            <div class="ll2">
-                <div class="anatomy-description">
-                    <p>Diventa un processore:</p>
-                    <p>Capisci come funziona:</p>
-                    <p>Giocho interattivo:</p>
-                </div>
-                <div class="topline">
-
-                    <div>
-                        <span class="level-label">livello</span>
-
-                        <strong class="level-number" id="levelNumber">
-                            01 / 06
-                        </strong>
-                    </div>
-
-                    <div>
-                        <div class="level-label" style="margin-bottom:7px">
-                            
-                        </div>
-
-                        <div class="mode-switch">
-
-                            <button id="simpleMode" class="active" type="button">
-                                Semplice
-                            </button>
-
-                            <button id="hardMode" type="button">
-                                Binario
-                            </button>
-
-                        </div>
-                    </div>
-
-                </div>
+            <div class="navlinks">
+                <a href="index.html" class="navlinks_main">HOME PAGE</a>
+                <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+                <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+                <a href="ciclo.html" class="navlinks">CICLO</a>
+                <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+                <a href="prompt.html" class="navlinks">PROMPT</a>
+                <a href="ruoli.html" class="navlinks">RUOLI</a>
+                <a href="giochi.html" class="navlinks">GIOCHI</a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
             </div>
-            <div class="cycle" aria-label="Niente">
-
-                <div class="stage fetch active" id="fetchStage">
-                    <span class="step">01</span>
-                    <strong>FETCH</strong>
-                    <small>Ottieni istruzioni</small>
-                </div>
-
-                <div class="stage decode" id="decodeStage">
-                    <span class="step">02</span>
-                    <strong>DECODE</strong>
-                    <small>Decifrare</small>
-                </div>
-
-                <div class="stage execute" id="executeStage">
-                    <span class="step">03</span>
-                    <strong>EXECUTE</strong>
-                    <small>Eseguire l'operazione</small>
-                </div>
-
+            <div class="GitHub">
+                <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+                <a href="https://github.com/strixxed" target="_new">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+                </a>
             </div>
-            <div class="panel">
-
-                <div class="section-kicker" id="phaseLabel">
-                    FETCH - ricevuto istruzioni
-                </div>
-
-                <h2>Istruzioni per il processore</h2>
-
-                <div class="instruction" id="instructionText">
-                    ADD A, B
-                </div>
-
-                <div class="binary hidden" id="binaryText"></div>
-
-                <p id="taskDescription">
-                    Il tuo compito è determinare il significato dell'istruzione.
-                </p>
-
-                <h2 style="margin-top:24px">REGISTERS</h2>
-
-                <div class="registers">
-
-                    <div class="register">
-                        <span>REGISTER A</span>
-                        <strong id="registerA">15</strong>
+        </nav>
+        <main>
+            <section class="first">
+                <div class="MainPageText">
+                    <p class="Title">Dentro il Computer: dall'Autopsia all'Istruzione</p>
+                    <p class="UnderTitle">Questo è un progetto del gruppo Casteddu per Educazione Civica. Abbiamo realizzato un sito web dove potrete scoprire quali sono i principali componenti
+                        di un computer, come funzionano e cosa succede all'interno del vostro PC dal momento in cui premete il pulsante di accensione fino all'avvio dei primi programmi.
+                        Buona navigazione! :D</p>
+                    <div class="widgets">
+                        <a href="autopsia.html" class="widget">
+                            <div class="smile">
+                                <h2 style="text-shadow: 0 0 12px #A78BFA;color: #D1A5FF;">📺︎ &nbsp;&nbsp;</h2>
+                                <h2>Autopsia del PC</h2>
+                            </div>
+                            <p>Scopri i componenti principali di<br>un computer
+                            e come funzionano.</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="sis.html" class="widget">
+                            <div class="smile">
+                                <h2 style="text-shadow: 0 0 12px #A78BFA;color: #D1A5FF;">⏻ &nbsp;&nbsp;</h2>
+                                <h2>Dal sistema all'istruzione</h2>
+                            </div>
+                            <p>Scopri cosa succede all'interno<br>del computer
+                            durante l'avvio.</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="ciclo.html" class="widget">
+                            <div class="smile">
+                                <h2 style="text-shadow: 0 0 12px #A78BFA;color: #D1A5FF;">♺ &nbsp;&nbsp;</h2>
+                                <h2>Il ciclo del computer</h2>
+                            </div>
+                            <p>Il percorso dal pulsante di<br>accensione
+                            fino all'avvio.</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
+                        <a href="ambiente.html" class="widget">
+                            <div class="smile">
+                                <h2 style="text-shadow: 0 0 12px #A78BFA;color: #D1A5FF;">🌲︎ &nbsp;&nbsp;</h2>
+                                <h2>Impatto sull'ambiente</h2>
+                            </div>
+                            <p>Scopri l'impatto della tecnologia<br>
+                            sul nostro ambiente.</p>
+                            <span class="widget-arrow">→</span>
+                        </a>
                     </div>
-
-                    <div class="register">
-                        <span>REGISTER B</span>
-                        <strong id="registerB">27</strong>
-                    </div>
-
                 </div>
-
-                <div id="decodeArea">
-
-                    <div class="question" id="decodeQuestion">
-                        DECODE: Cosa significa l'istruzione ADD?
-                    </div>
-
-                    <div class="choices" id="choices">
-
-                        <button class="choice" data-op="ADD" type="button">
-                            Aggiungi A e B
-                        </button>
-
-                        <button class="choice" data-op="SUB" type="button">
-                            Sottrai B da A
-                        </button>
-
-                        <button class="choice" data-op="MUL" type="button">
-                            Moltiplica A per B
-                        </button>
-
-                    </div>
-
+                <div class="MainPagePhoto">
+                    <img src="images/PC.png">
                 </div>
-
-                <div id="executeArea" class="hidden">
-
-                    <div class="question" id="executeQuestion">
-                        EXECUTE: Inserisci il risultato del calcolo.
-                    </div>
-
-                    <div class="execute-row">
-
-                        <input
-                            id="resultInput"
-                            type="number"
-                            placeholder="Результат операции"
-                            autocomplete="off"
-                        >
-
-                        <button class="primary" id="executeButton" type="button">
-                            Eseguire
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="feedback" id="feedback" aria-live="polite"></div>
-
-                <div class="bottom-row">
-
-                    <span class="hint" id="progressHint">
-                        Innanzitutto, decodifica l'istruzione nella fase DECODE.
-                    </span>
-
-                    <button class="primary hidden" id="nextButton" type="button">
-                        Livello successivo →
-                    </button>
-
-                </div>
-
-            </div>
-       </section>
-    </main>
-    <footer>
+            </section>
+        </main>
+        <footer>
             <nav class="footerpart">
                 <a href="#" class="footerlinks">
                     <img src="images/Untitled.png" class="footerimg">
@@ -762,8 +272,5 @@
                 </a>
             </nav>
         </footer>
-
-    <script src="script.js" defer></script>
-
-</body>
+    </body>
 </html>
