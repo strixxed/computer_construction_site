@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>CASTEDDU — RAM Simulator</title>
+
+    <style>
+        :root {
+            --bg: #17141b;
+            --panel: #1e1a23;
+            --panel-2: #24202b;
+            --border: #39343e;
+            --text: #f0eff2;
+            --muted: #a5a3a8;
+            --purple: #b68aff;
+            --green: #67d99a;
+            --red: #ff777f;
+            --blue: #72baff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 8px 60px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+        }
+
+        /* NAVBAR — mantenuta come nel file di riferimento */
+        .navbar {
+            display: flex;
+            flex-direction: row;
+            gap: 50px;
+            padding: 10px;
+            margin-top: 10px;
+            align-items: center;
+            border: 1px solid #39343e;
+            border-radius: 8px;
+            transition: 0.3s ease;
+            background-color: #1b181e;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navlinks {
+            color: #A5A3A8;
+            text-decoration: none;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            transition: color 0.3s ease;
+            transform: 0.3s ease;
+        }
+
+        .navlinks:hover {
+            color: #F0EFF2;
+        }
+
+        .githublogo,
+        .teamlogo {
+            width: 30px;
+            height: 30px;
+        }
+
+        .navlinks_main {
+            color: #F0EFF2;
+            text-decoration: none;
+        }
+
+        .GitHub {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .navbar {
+            font-size: 16px;
+        }
+
+        /* RAM SIMULATOR */
+
+        .app {
+            width: min(1050px, 100%);
+            margin: 38px auto 0;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 12px 30px;
+            border: 1px solid var(--purple);
+            border-radius: 50px;
+            box-shadow: 0 0 15px #a78bfa40;
+        }
+
+        .title-icon {
+            color: var(--purple);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(25px, 4vw, 36px);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 16px 0 0;
+        }
+
+        .intro-panel {
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--purple);
+            border-radius: 12px;
+            background: var(--panel);
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .game-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            padding: 18px 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--panel);
+        }
+
+        .muted-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-number {
+            display: block;
+            margin-top: 4px;
+            color: var(--purple);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            height: 6px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #302a36;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--purple);
+            transition: width .3s ease;
+        }
+
+        .request-panel {
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--purple);
+            border-radius: 14px;
+            background: var(--panel);
+            box-shadow: 0 0 15px #a78bfa15;
+        }
+
+        .request-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .request-heading h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .cpu-badge {
+            padding: 6px 12px;
+            border: 1px solid #55436e;
+            border-radius: 20px;
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .request-address {
+            margin: 8px 0;
+            color: var(--purple);
+            font-size: clamp(28px, 5vw, 38px);
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+
+        .request-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .memory-slot {
+            min-height: 125px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #19151e;
+            text-align: left;
+            color: var(--text);
+            font: inherit;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .memory-slot:hover:not(:disabled) {
+            border-color: var(--purple);
+            background: #211b29;
+        }
+
+        .memory-slot.selected {
+            border-color: var(--purple);
+            background: #292035;
+            box-shadow: 0 0 12px #a78bfa25;
+        }
+
+        .memory-slot.match {
+            border-color: var(--green);
+            background: #18251f;
+        }
+
+        .memory-slot.empty {
+            border-style: dashed;
+            color: var(--muted);
+        }
+
+        .slot-number {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .05em;
+        }
+
+        .slot-address {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--purple);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .slot-data {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .memory-slot:disabled {
+            cursor: default;
+        }
+
+        .storage-panel {
+            padding: 24px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--panel);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .storage-label {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .storage-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .storage-item {
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #19151e;
+            color: var(--text);
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .storage-item:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: #1b202b;
+        }
+
+        .storage-item.selected {
+            border-color: var(--blue);
+            background: #1b202b;
+        }
+
+        .storage-item:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        .storage-address {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .storage-data {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .action-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .game-message {
+            min-height: 25px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .game-message.good {
+            color: var(--green);
+        }
+
+        .game-message.bad {
+            color: var(--red);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .primary-button {
+            padding: 12px 18px;
+            border: 1px solid var(--purple);
+            border-radius: 9px;
+            background: var(--purple);
+            color: #17121e;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .primary-button:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .secondary-button {
+            padding: 12px 18px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #19151e;
+            color: var(--text);
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .secondary-button:hover:not(:disabled) {
+            border-color: var(--purple);
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .instruction-panel {
+            padding: 18px 22px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--panel);
+        }
+
+        .instruction-panel h3 {
+            margin: 0 0 9px;
+            font-size: 15px;
+        }
+
+        .instruction-panel p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .result-screen {
+            padding: 35px 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--panel);
+            text-align: center;
+        }
+
+        .result-screen h2 {
+            margin: 0;
+        }
+
+        .result-score {
+            display: block;
+            margin: 18px 0 8px;
+            color: var(--purple);
+            font-size: clamp(42px, 8vw, 64px);
+            font-weight: 800;
+        }
+
+        .result-message {
+            max-width: 550px;
+            margin: 0 auto 22px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* FOOTER — mantenён как в файле-образце */
+
+        .footerpart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 70px;
+            padding: 10px;
+        }
+
+        .footerlinks {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #F0EFF2;
+            text-decoration: none;
+            font-size: 14px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .footerimg {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 760px) {
+            .memory-grid,
+            .storage-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .action-panel {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button-group {
+                width: 100%;
+            }
+
+            .button-group button {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .memory-grid,
+            .storage-list {
+                grid-template-columns: 1fr;
+            }
+
+            .request-panel,
+            .storage-panel {
+                padding: 17px;
+            }
+
+            .game-topline {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <a href="#">
+                <img src="images/Untitled.png" class="teamlogo">
+            </a>
+            <p class="navlinks_main">
+                <a href="#" class="navlinks_main">CASTEDDU</a>
+            </p>
+        </div>
+
+        <div class="navlinks">
+            <a href="main.html" class="navlinks">HOME PAGE</a>
+            <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+            <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+            <a href="ciclo.html" class="navlinks">CICLO</a>
+            <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+            <a href="prompt.html" class="navlinks">PROMPT</a>
+            <a href="ruoli.html" class="navlinks">RUOLI</a>
+            <a href="giochi.html" class="navlinks_main">GIOCHI</a>
+            <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+        </div>
+
+        <div class="GitHub">
+            <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+            <a href="https://github.com/strixxed" target="_new">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+            </a>
+        </div>
+    </nav>
+
+    <main class="app">
+
+        <header class="page-heading">
+            <div class="title-pill">
+                <span class="title-icon">&lt;/&gt;</span>
+                <h1>Simulatore della RAM</h1>
+            </div>
+
+            <p>Diventa la memoria del computer: recupera i dati e consegnali al processore.</p>
+        </header>
+
+        <div class="intro-panel">
+            Il processore ha bisogno di dati per eseguire le istruzioni. Il tuo compito è controllare se le informazioni richieste sono già nella RAM. Se non ci sono, devi recuperarle dall'SSD, caricarle in memoria e poi inviarle alla CPU.
+        </div>
+
+        <section id="gameScreen">
+
+            <div class="game-topline">
+                <div>
+                    <span class="muted-label">RICHIESTA CPU</span>
+                    <strong class="stat-number" id="roundNumber">01 / 08</strong>
+                </div>
+
+                <div>
+                    <span class="muted-label">PUNTEGGIO</span>
+                    <strong class="stat-number" id="scoreNumber">0</strong>
+                </div>
+
+                <div>
+                    <span class="muted-label">LIVELLO</span>
+                    <strong class="stat-number" id="levelNumber">01</strong>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <section class="request-panel">
+                <div class="request-heading">
+                    <h2>Richiesta del processore</h2>
+                    <span class="cpu-badge">CPU → RAM</span>
+                </div>
+
+                <span class="muted-label">INDIRIZZO RICHIESTO</span>
+                <div class="request-address" id="requestAddress">0x00A1</div>
+                <p class="request-description" id="requestDescription">
+                    La CPU sta cercando un dato. Controlla le celle della RAM.
+                </p>
+            </section>
+
+            <section class="form-panel">
+                <div class="panel-heading">
+                    <h2>Memoria RAM</h2>
+                    <span class="storage-label" id="ramCapacity">3 / 3 SLOT</span>
+                </div>
+
+                <div class="memory-grid" id="memoryGrid"></div>
+
+                <div class="action-panel">
+                    <p class="game-message" id="gameMessage">
+                        Seleziona la cella contenente l'indirizzo richiesto.
+                    </p>
+
+                    <div class="button-group">
+                        <button class="secondary-button" id="resetSelectionButton" type="button">
+                            Annulla
+                        </button>
+
+                        <button class="primary-button" id="deliverButton" type="button" disabled>
+                            Invia alla CPU →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="storage-panel">
+                <div class="panel-heading">
+                    <h2>Archivio SSD</h2>
+                    <span class="storage-label">SSD → RAM</span>
+                </div>
+
+                <p class="request-description" id="ssdInstruction">
+                    Se il dato non è presente nella RAM, cercalo nell'archivio SSD.
+                </p>
+
+                <div class="storage-list" id="storageList"></div>
+
+                <div class="action-panel">
+                    <p class="game-message" id="storageMessage">
+                        Seleziona un dato dall'SSD per caricarlo nella RAM.
+                    </p>
+
+                    <button class="primary-button" id="loadButton" type="button" disabled>
+                        Carica nella RAM ↓
+                    </button>
+                </div>
+            </section>
+
+            <section class="instruction-panel">
+                <h3>Come funziona?</h3>
+                <p>
+                    <strong>1.</strong> La CPU richiede un indirizzo di memoria.
+                    <strong>2.</strong> Controlla se il dato è già presente nella RAM.
+                    <strong>3.</strong> Se manca, recuperalo dall'SSD e inseriscilo in uno slot libero.
+                    <strong>4.</strong> Se la RAM è piena, scegli quale dato sostituire.
+                    <strong>5.</strong> Invia il dato corretto alla CPU.
+                </p>
+            </section>
+
+        </section>
+
+        <section class="result-screen hidden" id="resultScreen">
+            <div class="muted-label">SIMULAZIONE COMPLETATA</div>
+            <h2>Ottimo lavoro!</h2>
+            <strong class="result-score" id="finalScore">0 / 8</strong>
+            <p class="result-message" id="finalMessage"></p>
+            <button class="primary-button" id="restartButton" type="button">
+                Gioca di nuovo →
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="footerpart">
+            <a href="#" class="footerlinks">
+                <img src="images/Untitled.png" class="footerimg">
+                &copy; 2026 CASTEDDU. All rights reserved.
+            </a>
+
+            <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                <img src="images/mail1.png" class="footerimg">
+                Contact Mail
+            </a>
+
+            <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                Creator's GitHub
+            </a>
+
+            <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                <img src="images/rep.png" class="footerimg">
+                Project's Repository
+            </a>
+        </nav>
+    </footer>
+
+    <script src="ram.js" defer></script>
+</body>
+</html>

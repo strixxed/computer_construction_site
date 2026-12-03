@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>CASTEDDU — Test</title>
+
+    <style>
+
+        :root {
+            --bg: #17141b;
+            --panel: #1e1a23;
+            --panel-2: #24202b;
+            --border: #39343e;
+            --text: #f0eff2;
+            --muted: #a5a3a8;
+            --purple: #b68aff;
+            --green: #67d99a;
+            --red: #ff777f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 8px 60px;
+            background: var(--bg);
+            color: var(--text);
+            font-family:'Manrope', sans-serif;
+        }
+
+        .navbar{
+            display:flex;
+            flex-direction:row;
+            gap:50px;
+            padding:10px;
+            margin-top:10px;
+            align-items:center;
+            border:1px solid #39343e;
+            border-radius:8px;
+            transition:0.3s ease;
+            background-color:#1b181e;
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+        .navlinks{
+            color:#A5A3A8;
+            text-decoration:none;
+        }
+
+        .navlinks {
+            display:flex;
+            align-items:center;
+            gap: 50px;
+            transition: color 0.3s ease;
+            transform: 0.3s ease;
+        }
+        .navlinks:hover {
+            color: #F0EFF2;
+        }
+        .githublogo{
+            width:30px;
+            height:30px;
+        }
+        .app {
+            width: min(900px, 100%);
+            margin: 38px auto 0;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .title-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 12px 30px;
+            border: 1px solid var(--purple);
+            border-radius: 50px;
+            box-shadow: 0 0 15px #a78bfa40;
+        }
+
+        .title-icon {
+            color: var(--purple);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(25px, 4vw, 36px);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 16px 0 0;
+        }
+
+        .quiz-panel {
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--panel);
+        }
+
+        .quiz-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .muted-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .progress-number,
+        .score-number {
+            display: block;
+            margin-top: 4px;
+            color: var(--purple);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #302a36;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--purple);
+            transition: width .25s ease;
+        }
+
+        .question-category {
+            margin-bottom: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            margin: 0 0 22px;
+            font-size: clamp(19px, 3vw, 24px);
+            line-height: 1.4;
+        }
+
+        .answers {
+            display: grid;
+            gap: 10px;
+        }
+
+        .answer-button {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #19151e;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            border-color: var(--purple);
+            background: #211b29;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        .answer-button.correct {
+            border-color: var(--green);
+            background: #183024;
+        }
+
+        .answer-button.incorrect {
+            border-color: var(--red);
+            background: #321d24;
+        }
+
+        .feedback {
+            min-height: 28px;
+            margin-top: 18px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .feedback.good {
+            color: var(--green);
+        }
+
+        .feedback.bad {
+            color: var(--red);
+        }
+
+        .bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .primary-button {
+            padding: 11px 18px;
+            border: 1px solid var(--purple);
+            border-radius: 9px;
+            background: var(--purple);
+            color: #17121e;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .primary-button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .result-screen {
+            padding: 30px 10px;
+            text-align: center;
+        }
+
+        .result-score {
+            margin: 18px 0 8px;
+            color: var(--purple);
+            font-size: clamp(42px, 8vw, 64px);
+            font-weight: 800;
+        }
+
+        .result-message {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .footerpart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 70px;
+            padding: 10px;
+        }
+
+        .footerlinks {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footerimg {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+        .teamlogo{
+            width:30px;
+            height:30px;
+        }
+        .navlinks_main{
+            color:#F0EFF2;
+            text-decoration:none;
+        }
+        .GitHub {
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-left:auto;
+        }
+        .navbar {
+            font-size: 16px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <a href="#">
+                <img src="images/Untitled.png" class="teamlogo">
+            </a>
+            <p class="navlinks_main"><a href="#" class="navlinks_main">CASTEDDU</a></p>
+        </div>
+        <div class="navlinks">
+            <a href="main.html" class="navlinks">HOME PAGE</a>
+            <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+            <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+            <a href="ciclo.html" class="navlinks">CICLO</a>
+            <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+            <a href="prompt.html" class="navlinks">PROMPT</a>
+            <a href="ruoli.html" class="navlinks">RUOLI</a>
+            <a href="giochi.html" class="navlinks_main">GIOCHI</a>
+            <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+        </div>
+        <div class="GitHub">
+            <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+            <a href="https://github.com/strixxed" target="_new">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+            </a>
+        </div>
+    </nav>
+
+    <main class="app">
+
+        <header class="page-heading">
+
+            <div class="title-pill">
+                <span class="title-icon">&lt;/&gt;</span>
+                <h1>Test — Dentro il computer</h1>
+            </div>
+
+            <p>
+                Verifica quello che hai imparato sui componenti e sul funzionamento del computer.
+            </p>
+
+        </header>
+
+        <section class="quiz-panel" id="quizPanel">
+
+            <div class="quiz-topline">
+
+                <div>
+                    <span class="muted-label">DOMANDA</span>
+                    <strong class="progress-number" id="questionNumber">
+                        01 / 18
+                    </strong>
+                </div>
+
+                <div>
+                    <span class="muted-label">PUNTEGGIO</span>
+                    <strong class="score-number" id="scoreNumber">0</strong>
+                </div>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-category" id="questionCategory">
+                HARDWARE
+            </div>
+
+            <h2 class="question-text" id="questionText">
+                Caricamento della domanda...
+            </h2>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+
+            <div class="bottom-row">
+
+                <span class="hint" id="hint">
+                    Seleziona una risposta per continuare.
+                </span>
+
+                <button class="primary-button hidden"
+                        id="nextButton" type="button">
+                    Domanda successiva →
+                </button>
+
+            </div>
+
+            <div class="result-screen hidden" id="resultScreen">
+
+                <div class="question-category">TEST COMPLETATO</div>
+
+                <h2>Hai terminato il test!</h2>
+
+                <div class="result-score" id="finalScore">0 / 18</div>
+
+                <p class="result-message" id="resultMessage"></p>
+
+                <button class="primary-button"
+                        id="restartButton" type="button">
+                    Ripeti il test
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+            <nav class="footerpart">
+                <a href="#" class="footerlinks">
+                    <img src="images/Untitled.png" class="footerimg">
+                    &copy; 2026 CASTEDDU. All rights reserved.
+                </a>
+                <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                    <img src="images/mail1.png" class="footerimg">
+                    Contact Mail
+                </a>
+                <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                    Creator's GitHub
+                </a>
+                <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                    <img src="images/rep.png" class="footerimg">
+                    Project's Repository
+                </a>
+            </nav>
+        </footer>
+
+    <script src="test.js" defer></script>
+
+</body>
+</html>

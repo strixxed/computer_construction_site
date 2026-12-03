@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>CASTEDDU — Impatto ambientale</title>
+
+    <style>
+        :root {
+            --bg: #17141b;
+            --panel: #1e1a23;
+            --panel-2: #24202b;
+            --border: #39343e;
+            --text: #f0eff2;
+            --muted: #a5a3a8;
+            --purple: #b68aff;
+            --green: #67d99a;
+            --blue: #72baff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 8px 60px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+        }
+        .navbar {
+            display: flex;
+            flex-direction: row;
+            gap: 50px;
+            padding: 10px;
+            margin-top: 10px;
+            align-items: center;
+            border: 1px solid #39343e;
+            border-radius: 8px;
+            transition: 0.3s ease;
+            background-color: #1b181e;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navlinks {
+            color: #A5A3A8;
+            text-decoration: none;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            transition: color 0.3s ease;
+            transform: 0.3s ease;
+        }
+
+        .navlinks:hover {
+            color: #F0EFF2;
+        }
+
+        .githublogo,
+        .teamlogo {
+            width: 30px;
+            height: 30px;
+        }
+
+        .navlinks_main {
+            color: #F0EFF2;
+            text-decoration: none;
+        }
+
+        .GitHub {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .navbar {
+            font-size: 16px;
+        }
+
+        .app {
+            width: min(1000px, 100%);
+            margin: 38px auto 0;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 12px 30px;
+            border: 1px solid var(--purple);
+            border-radius: 50px;
+            box-shadow: 0 0 15px #a78bfa40;
+        }
+
+        .title-icon {
+            color: var(--purple);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(25px, 4vw, 36px);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 16px 0 0;
+        }
+
+        .intro-panel {
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--purple);
+            border-radius: 12px;
+            background: var(--panel);
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .form-panel,
+        .results-panel,
+        .method-panel {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--panel);
+        }
+
+        .section-title {
+            margin: 0 0 20px;
+            font-size: 21px;
+        }
+
+        .form-section {
+            padding: 18px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .form-section:first-of-type {
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .section-kicker {
+            margin: 0 0 14px;
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field label,
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .field small {
+            display: block;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        select,
+        input[type=number] {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            background: #141117;
+            color: var(--text);
+            font: inherit;
+        }
+
+        select:focus,
+        input[type=number]:focus {
+            border-color: var(--purple);
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .choice-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #19151e;
+            color: var(--muted);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .choice:has(input:checked) {
+            border-color: var(--purple);
+            color: var(--text);
+            background: #211b29;
+        }
+
+        .choice input {
+            accent-color: var(--purple);
+        }
+
+        .range-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .range-value {
+            color: var(--purple);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type=range] {
+            width: 100%;
+            margin: 12px 0 0;
+            accent-color: var(--purple);
+            cursor: pointer;
+        }
+
+        .primary-button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px 18px;
+            border: 1px solid var(--purple);
+            border-radius: 9px;
+            background: var(--purple);
+            color: #17121e;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .primary-button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .result-score {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #19151e;
+            text-align: center;
+        }
+
+        .result-score span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .result-number {
+            display: block;
+            margin: 8px 0 4px;
+            color: var(--purple);
+            font-size: clamp(38px, 6vw, 54px);
+            font-weight: 800;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .result-score small {
+            color: var(--muted);
+        }
+
+        .result-message {
+            margin: 16px 0 20px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .breakdown-title {
+            margin: 0 0 15px;
+            font-size: 16px;
+        }
+
+        .breakdown-row {
+            margin: 14px 0;
+        }
+
+        .breakdown-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .breakdown-top span:first-child {
+            color: var(--muted);
+        }
+
+        .breakdown-top strong {
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bar {
+            height: 7px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #302a36;
+        }
+
+        .bar-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--purple);
+            transition: width .35s ease;
+        }
+
+        .tip-box {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #477d60;
+            border-radius: 10px;
+            background: #18251f;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: #b8c8bd;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .method-panel {
+            margin-top: 20px;
+        }
+
+        .method-panel p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .method-panel strong {
+            color: var(--text);
+        }
+
+        .footerpart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 70px;
+            padding: 10px;
+        }
+
+        .footerlinks {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #F0EFF2;
+            text-decoration: none;
+            font-size: 14px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .footerimg {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <a href="#">
+                <img src="images/Untitled.png" class="teamlogo">
+            </a>
+            <p class="navlinks_main">
+                <a href="#" class="navlinks_main">CASTEDDU</a>
+            </p>
+        </div>
+
+        <div class="navlinks">
+            <a href="main.html" class="navlinks">HOME PAGE</a>
+            <a href="autopsia.html" class="navlinks">AUTOPSIA DEL PC</a>
+            <a href="sis.html" class="navlinks">DAL SISTEMA AL ISTRUZIONE</a>
+            <a href="ciclo.html" class="navlinks">CICLO</a>
+            <a href="ambiente.html" class="navlinks">IMPATTO SULL'AMBIENTE</a>
+            <a href="prompt.html" class="navlinks">PROMPT</a>
+            <a href="ruoli.html" class="navlinks">RUOLI</a>
+            <a href="giochi.html" class="navlinks_main">GIOCHI</a>
+            <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="navlinks">CONTACT</a>
+        </div>
+
+        <div class="GitHub">
+            <a href="https://github.com/strixxed" target="_new" class="navlinks_main">VISIT OUR GITHUB</a>
+            <a href="https://github.com/strixxed" target="_new">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="githublogo">
+            </a>
+        </div>
+    </nav>
+
+    <main class="app">
+
+        <header class="page-heading">
+            <div class="title-pill">
+                <span class="title-icon">&lt;/&gt;</span>
+                <h1>Calcolatore dell'impatto ambientale</h1>
+            </div>
+
+            <p>Scopri come le tue abitudini digitali e quotidiane influenzano l'ambiente.</p>
+        </header>
+
+        <div class="intro-panel">
+            Inserisci alcune informazioni sul tuo utilizzo del computer, sulla frequenza con cui aggiorni i componenti e sui tuoi spostamenti. Il calcolo fornisce una
+            <strong>stima didattica annuale</strong>, non una misurazione precisa della tua impronta ecologica.
+        </div>
+
+        <div class="calculator-grid">
+
+            <section class="form-panel">
+                <h2 class="section-title">Le tue abitudini</h2>
+
+                <form id="impactForm">
+
+                    <div class="form-section">
+                        <p class="section-kicker">01 / Utilizzo del computer</p>
+
+                        <div class="field">
+                            <label for="deviceType">Che tipo di computer utilizzi principalmente?</label>
+                            <select id="deviceType">
+                                <option value="desktop">PC fisso</option>
+                                <option value="laptop">Laptop</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="range-line">
+                                <label for="hoursPerDay">Ore di utilizzo al giorno</label>
+                                <span class="range-value" id="hoursValue">6 ore</span>
+                            </div>
+                            <input type="range" id="hoursPerDay" min="1" max="16" value="6">
+                            <small>Considera il tempo medio in cui il computer rimane acceso.</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="usageType">Come utilizzi più spesso il computer?</label>
+                            <select id="usageType">
+                                <option value="basic">Studio, navigazione e documenti</option>
+                                <option value="mixed" selected>Utilizzo misto: studio, gaming e multimedia</option>
+                                <option value="heavy">Gaming intenso o attività impegnative</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <p class="section-kicker">02 / Hardware e aggiornamenti</p>
+
+                        <div class="field">
+                            <label for="upgradeInterval">Ogni quanti anni aggiorni o sostituisci i componenti?</label>
+                            <select id="upgradeInterval">
+                                <option value="1">Ogni anno</option>
+                                <option value="2">Ogni 2 anni</option>
+                                <option value="3" selected>Ogni 3 anni</option>
+                                <option value="4">Ogni 4 anni</option>
+                                <option value="5">Ogni 5 anni o più</option>
+                                <option value="8">Solo quando si rompe</option>
+                            </select>
+                            <small>Seleziona la frequenza media con cui fai upgrade.</small>
+                        </div>
+
+                        <div class="field">
+                            <span class="field-label">Quali componenti cambi più spesso?</span>
+
+                            <div class="choice-list">
+                                <label class="choice">
+                                    <input type="checkbox" name="components" value="gpu" checked>
+                                    Scheda video
+                                </label>
+
+                                <label class="choice">
+                                    <input type="checkbox" name="components" value="cpu">
+                                    Processore
+                                </label>
+
+                                <label class="choice">
+                                    <input type="checkbox" name="components" value="memory">
+                                    RAM / SSD
+                                </label>
+
+                                <label class="choice">
+                                    <input type="checkbox" name="components" value="full">
+                                    Intero computer
+                                </label>
+                            </div>
+
+                            <small>Se non sostituisci componenti regolarmente, puoi lasciare tutto deselezionato.</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="recycling">Cosa fai con i vecchi dispositivi o componenti?</label>
+                            <select id="recycling">
+                                <option value="proper" selected>Li porto in un centro di raccolta RAEE</option>
+                                <option value="reuse">Li vendo, regalo o riutilizzo</option>
+                                <option value="storage">Li tengo inutilizzati in casa</option>
+                                <option value="unknown">Non so dove conferirli</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <p class="section-kicker">03 / Spostamenti quotidiani</p>
+
+                        <div class="field">
+                            <label for="transport">Qual è il mezzo che utilizzi più spesso?</label>
+                            <select id="transport">
+                                <option value="car">Auto a benzina / diesel</option>
+                                <option value="public" selected>Autobus / treno</option>
+                                <option value="motorbike">Moto / scooter</option>
+                                <option value="bike">Bicicletta / a piedi</option>
+                                <option value="mixed">Mezzi diversi in modo equilibrato</option>
+                            </select>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="distance">Km al giorno (andata e ritorno)</label>
+                                <input type="number" id="distance" min="0" max="300" value="12" step="1">
+                            </div>
+
+                            <div class="field">
+                                <label for="travelDays">Giorni a settimana</label>
+                                <input type="number" id="travelDays" min="0" max="7" value="5" step="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="primary-button" type="submit">Calcola il mio impatto →</button>
+                </form>
+            </section>
+
+            <aside class="results-panel" aria-live="polite">
+                <h2 class="section-title">Il tuo risultato</h2>
+
+                <div class="result-score">
+                    <span>Impatto stimato in un anno</span>
+                    <strong class="result-number" id="totalImpact">—</strong>
+                    <small>kg CO₂e / anno</small>
+                </div>
+
+                <p class="result-message" id="resultMessage">
+                    Compila i campi e premi “Calcola il mio impatto” per visualizzare la stima.
+                </p>
+
+                <h3 class="breakdown-title">Da dove deriva l'impatto</h3>
+
+                <div class="breakdown-row">
+                    <div class="breakdown-top">
+                        <span>Consumo elettrico del PC</span>
+                        <strong id="energyValue">—</strong>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="energyBar"></div>
+                    </div>
+                </div>
+
+                <div class="breakdown-row">
+                    <div class="breakdown-top">
+                        <span>Produzione / upgrade hardware</span>
+                        <strong id="hardwareValue">—</strong>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="hardwareBar"></div>
+                    </div>
+                </div>
+
+                <div class="breakdown-row">
+                    <div class="breakdown-top">
+                        <span>Spostamenti</span>
+                        <strong id="transportValue">—</strong>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="transportBar"></div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong id="tipTitle">Un piccolo consiglio</strong>
+                    <p id="tipText">
+                        Anche prolungare la vita di un computer e scegliere mezzi di trasporto meno impattanti può fare la differenza.
+                    </p>
+                </div>
+            </aside>
+
+        </div>
+
+        <section class="method-panel">
+            <h2 class="section-title">Come funziona la stima?</h2>
+
+            <p>
+                Il calcolatore combina tre fattori: <strong>elettricità</strong> utilizzata dal computer,
+                <strong>impatto incorporato</strong> nella produzione e sostituzione dell'hardware e
+                <strong>spostamenti</strong>. Per il calcolo usa consumi medi convenzionali: PC fisso 0,18 kW,
+                laptop 0,06 kW; elettricità 0,25 kg CO₂e/kWh. Per i trasporti vengono applicati fattori
+                indicativi per passeggero-km. La produzione dei componenti è stimata con valori convenzionali
+                e ripartita sull'intervallo di sostituzione selezionato.
+                <br><br>
+                <strong>Nota:</strong> è un modello educativo per confrontare abitudini, non un calcolo
+                certificato. I valori reali cambiano in base al computer, alla rete elettrica, al mezzo
+                di trasporto e al processo produttivo.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="footerpart">
+            <a href="#" class="footerlinks">
+                <img src="images/Untitled.png" class="footerimg">
+                &copy; 2026 CASTEDDU. All rights reserved.
+            </a>
+
+            <a href="mailto:s-shelkunov.grigorii@isiskeynes.it" class="footerlinks">
+                <img src="images/mail1.png" class="footerimg">
+                Contact Mail
+            </a>
+
+            <a href="https://github.com/strixxed" target="_new" class="footerlinks">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230420150203" class="footerimg">
+                Creator's GitHub
+            </a>
+
+            <a href="https://github.com/strixxed/computer_construction_site" target="_new" class="footerlinks">
+                <img src="images/rep.png" class="footerimg">
+                Project's Repository
+            </a>
+        </nav>
+    </footer>
+
+    <script src="amb.js" defer></script>
+</body>
+</html>
