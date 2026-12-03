@@ -31,8 +31,12 @@
             color: var(--text);
             font-family: 'Manrope', sans-serif;
         }
-
-        /* NAVBAR — mantenuta come nel file di riferimento */
+        html {
+            scroll-behavior: smooth;
+        }
+        [id] {
+            scroll-margin-top: 110px;
+        }
         .navbar {
             display: flex;
             flex-direction: row;
@@ -91,7 +95,6 @@
             font-size: 16px;
         }
 
-        /* RAM SIMULATOR */
 
         .app {
             width: min(1050px, 100%);
