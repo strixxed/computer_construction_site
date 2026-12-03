@@ -1,13 +1,3 @@
-// ======================================================
-// CPU LAB — ЛОГИКА ИГРЫ
-// ======================================================
-
-
-// ---------- ДАННЫЕ УРОВНЕЙ ----------
-
-// Каждый объект — отдельное задание.
-// op — тип операции.
-// a и b — значения двух регистров.
 
 const tasks = [
 
@@ -21,10 +11,6 @@ const tasks = [
 ];
 
 
-// ---------- ДВОИЧНЫЕ КОДЫ ОПЕРАЦИЙ ----------
-
-// Это условные учебные коды для нашей игры.
-// Они не являются реальными машинными кодами процессоров.
 
 const opcodes = {
 
@@ -35,24 +21,15 @@ const opcodes = {
 };
 
 
-// ---------- СОСТОЯНИЕ ИГРЫ ----------
-
-// Текущий уровень. Нумерация начинается с нуля.
 let level = 0;
 
-// Текущий режим: simple или hard.
 let mode = "simple";
 
-// Показывает, правильно ли пройден этап DECODE.
 let decoded = false;
 
-// Сохраняет выбранную пользователем операцию.
 let selectedOperation = null;
 
 
-// ---------- ЭЛЕМЕНТЫ СТРАНИЦЫ ----------
-
-// Получаем HTML-элементы, которыми будем управлять.
 
 const levelNumber = document.getElementById("levelNumber");
 
@@ -81,10 +58,6 @@ const phaseLabel = document.getElementById("phaseLabel");
 const taskDescription = document.getElementById("taskDescription");
 
 
-// ---------- ВЫЧИСЛЕНИЕ РЕЗУЛЬТАТА ----------
-
-// Функция получает операцию и два числа.
-// В зависимости от операции выполняет нужное вычисление.
 
 function calculate(op, a, b) {
 
@@ -104,10 +77,6 @@ function calculate(op, a, b) {
 }
 
 
-// ---------- ПЕРЕВОД В ДВОИЧНУЮ СИСТЕМУ ----------
-
-// toString(2) переводит число в двоичную систему.
-// padStart(8, "0") добавляет нули слева, чтобы получилось 8 бит.
 
 function toBinary(number) {
 
@@ -116,10 +85,6 @@ function toBinary(number) {
 }
 
 
-// ---------- ИЗМЕНЕНИЕ ЭТАПОВ ЦИКЛА ----------
-
-// Подсвечиваем текущий этап.
-// Остальные этапы становятся менее заметными.
 
 function setStage(activeStage) {
 
@@ -127,10 +92,8 @@ function setStage(activeStage) {
 
         const element = document.getElementById(name + "Stage");
 
-        // Подсвечиваем активный этап.
         element.classList.toggle("active", name === activeStage);
 
-        // Отмечаем уже пройденные этапы.
         element.classList.toggle(
             "done",
 
@@ -145,9 +108,6 @@ function setStage(activeStage) {
 }
 
 
-// ---------- ПОЛУЧЕНИЕ ТЕКУЩЕГО ЗАДАНИЯ ----------
-
-// Возвращает объект с данными текущего уровня.
 
 function currentTask() {
 
@@ -156,22 +116,16 @@ function currentTask() {
 }
 
 
-// ======================================================
-// FETCH — ПОЛУЧЕНИЕ ИНСТРУКЦИИ
-// ======================================================
 
 function loadLevel() {
 
-    // Получаем задание текущего уровня.
     const task = currentTask();
 
-    // Сбрасываем состояние игры.
     decoded = false;
 
     selectedOperation = null;
 
 
-    // Обновляем номер уровня.
     levelNumber.textContent =
 
         String(level + 1).padStart(2, "0") +
@@ -180,9 +134,6 @@ function loadLevel() {
 
         String(tasks.length).padStart(2, "0");
 
-
-    // Показываем значения регистров.
-    // В сложном режиме значения отображаются в двоичном формате.
 
     registerA.textContent =
 
@@ -194,11 +145,8 @@ function loadLevel() {
         mode === "hard" ? toBinary(task.b) : task.b;
 
 
-    // Формируем обычную инструкцию.
     instructionText.textContent = task.op + " A, B";
 
-
-    // Формируем двоичное представление инструкции.
     binaryText.textContent =
 
         "OPCODE: " + opcodes[task.op] +
@@ -208,13 +156,11 @@ function loadLevel() {
         "   B: " + toBinary(task.b);
 
 
-    // Показываем только нужный формат инструкции.
     instructionText.classList.toggle("hidden", mode === "hard");
 
     binaryText.classList.toggle("hidden", mode !== "hard");
 
 
-    // Возвращаем интерфейс к началу уровня.
     decodeArea.classList.remove("hidden");
 
     executeArea.classList.add("hidden");
@@ -222,7 +168,6 @@ function loadLevel() {
     nextButton.classList.add("hidden");
 
 
-    // Очищаем старые сообщения и поле ввода.
     feedback.textContent = "";
 
     feedback.className = "feedback";
@@ -230,11 +175,9 @@ function loadLevel() {
     resultInput.value = "";
 
 
-    // Обновляем текст этапа.
     phaseLabel.textContent = "RECUPERA - l'istruzione ricevuta";
 
 
-    // Показываем подходящую подсказку.
     taskDescription.textContent =
 
         mode === "hard"
@@ -254,23 +197,17 @@ function loadLevel() {
         "DECODE: Quale operazione deve essere eseguita?";
 
 
-    // Активируем FETCH.
     setStage("fetch");
 
 
-    // Создаём варианты ответов.
     createChoices();
 
 }
 
 
-// ======================================================
-// СОЗДАНИЕ ВАРИАНТОВ ОТВЕТА
-// ======================================================
 
 function createChoices() {
 
-    // Варианты операций, которые пользователь может выбрать.
     const labels = [
 
         { op: "ADD", text: "Aggiungi A e B" },
@@ -282,15 +219,12 @@ function createChoices() {
     ];
 
 
-    // Находим контейнер с вариантами.
     const choices = document.getElementById("choices");
 
 
-    // Удаляем варианты предыдущего уровня.
     choices.innerHTML = "";
 
 
-    // Создаём кнопку для каждой операции.
     labels.forEach(item => {
 
         const button = document.createElement("button");
@@ -302,8 +236,6 @@ function createChoices() {
         button.dataset.op = item.op;
 
 
-        // В простом режиме показываем ADD, SUB или MUL.
-        // В сложном режиме показываем двоичный код.
 
         button.textContent =
 
@@ -314,7 +246,6 @@ function createChoices() {
                 : item.op + " — " + item.text;
 
 
-        // При нажатии запускаем проверку выбранной операции.
         button.addEventListener("click", () => {
 
             chooseOperation(item.op, button);
@@ -322,28 +253,20 @@ function createChoices() {
         });
 
 
-        // Добавляем кнопку на страницу.
         choices.appendChild(button);
 
     });
 
 }
 
-
-// ======================================================
-// DECODE — РАСШИФРОВКА ИНСТРУКЦИИ
-// ======================================================
-
 function chooseOperation(operation, button) {
 
-    // Если инструкция уже расшифрована, ничего не делаем.
     if (decoded) return;
 
 
     const task = currentTask();
 
 
-    // Убираем старую подсветку со всех вариантов.
     document.querySelectorAll(".choice").forEach(choice => {
 
         choice.classList.remove("selected", "correct", "wrong");
@@ -351,15 +274,12 @@ function chooseOperation(operation, button) {
     });
 
 
-    // Подсвечиваем выбранную кнопку.
     button.classList.add("selected");
 
 
-    // Запоминаем выбор пользователя.
     selectedOperation = operation;
 
 
-    // Проверяем правильность выбора.
     if (operation !== task.op) {
 
         feedback.textContent =
@@ -375,7 +295,6 @@ function chooseOperation(operation, button) {
     }
 
 
-    // Если ответ правильный, завершаем DECODE.
     decoded = true;
 
 
@@ -396,11 +315,9 @@ function chooseOperation(operation, button) {
         "DECODE ccomplete - istruzione decifrata";
 
 
-    // Скрываем варианты ответа.
     decodeArea.classList.add("hidden");
 
 
-    // Показываем поле для ввода результата.
     executeArea.classList.remove("hidden");
 
 
@@ -409,38 +326,28 @@ function chooseOperation(operation, button) {
         "Ora esegui l'operazione e inserisci il risultato.";
 
 
-    // Переходим к этапу EXECUTE.
     setStage("execute");
 
 
-    // Ставим курсор в поле ввода.
     resultInput.focus();
 
 }
 
 
-// ======================================================
-// EXECUTE — ВЫПОЛНЕНИЕ ОПЕРАЦИИ
-// ======================================================
-
 function executeInstruction() {
 
-    // Нельзя выполнять операцию до прохождения DECODE.
     if (!decoded) return;
 
 
     const task = currentTask();
 
 
-    // Получаем число, введённое пользователем.
     const userResult = Number(resultInput.value);
 
 
-    // Вычисляем правильный ответ.
     const correctResult = calculate(task.op, task.a, task.b);
 
 
-    // Проверяем, что поле не пустое и содержит число.
     if (
 
         resultInput.value.trim() === "" ||
@@ -458,7 +365,6 @@ function executeInstruction() {
     }
 
 
-    // Сравниваем ответ пользователя с правильным результатом.
     if (userResult !== correctResult) {
 
         feedback.textContent =
@@ -471,8 +377,6 @@ function executeInstruction() {
 
     }
 
-
-    // Если результат правильный, уровень пройден.
     feedback.textContent =
 
         "Eccellente! Il risultato è corretto:" +
@@ -494,11 +398,9 @@ function executeInstruction() {
         "Hai completato con successo tutte e tre le fasi del ciclo di istruzione.";
 
 
-    // Показываем кнопку перехода дальше.
     nextButton.classList.remove("hidden");
 
 
-    // На последнем уровне предлагаем начать игру заново.
     if (level === tasks.length - 1) {
 
         nextButton.textContent = "Ricomincia ↻";
@@ -512,17 +414,12 @@ function executeInstruction() {
 }
 
 
-// ======================================================
-// ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ
-// ======================================================
 
 function setMode(newMode) {
 
-    // Сохраняем выбранный режим.
     mode = newMode;
 
 
-    // Подсвечиваем активную кнопку.
     document.getElementById("simpleMode")
 
         .classList.toggle("active", mode === "simple");
@@ -533,42 +430,27 @@ function setMode(newMode) {
         .classList.toggle("active", mode === "hard");
 
 
-    // Перезагружаем текущий уровень в новом режиме.
     loadLevel();
 
 }
 
 
-// ======================================================
-// ПЕРЕХОД К СЛЕДУЮЩЕМУ УРОВНЮ
-// ======================================================
-
 function nextLevel() {
 
-    // Если это последний уровень, начинаем игру сначала.
     if (level === tasks.length - 1) {
 
         level = 0;
 
     } else {
 
-        // Иначе увеличиваем номер уровня.
         level++;
 
     }
 
-
-    // Загружаем новое задание.
     loadLevel();
 
 }
 
-
-// ======================================================
-// СОБЫТИЯ КНОПОК
-// ======================================================
-
-// Переключение на простой режим.
 document.getElementById("simpleMode").addEventListener(
 
     "click",
@@ -577,8 +459,6 @@ document.getElementById("simpleMode").addEventListener(
 
 );
 
-
-// Переключение на двоичный режим.
 document.getElementById("hardMode").addEventListener(
 
     "click",
@@ -588,7 +468,6 @@ document.getElementById("hardMode").addEventListener(
 );
 
 
-// Проверка результата по нажатию кнопки.
 document.getElementById("executeButton").addEventListener(
 
     "click",
@@ -598,7 +477,6 @@ document.getElementById("executeButton").addEventListener(
 );
 
 
-// Переход на следующий уровень.
 nextButton.addEventListener(
 
     "click",
@@ -608,7 +486,6 @@ nextButton.addEventListener(
 );
 
 
-// Можно нажать Enter вместо кнопки «Выполнить».
 resultInput.addEventListener("keydown", event => {
 
     if (event.key === "Enter") {
@@ -619,10 +496,4 @@ resultInput.addEventListener("keydown", event => {
 
 });
 
-
-// ======================================================
-// ЗАПУСК ИГРЫ
-// ======================================================
-
-// При открытии страницы загружаем первый уровень.
 loadLevel();
