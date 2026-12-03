@@ -7,7 +7,7 @@
         {
             "type": "editor-browser",
             "request": "launch",
-            "name": "Open main.html",
+            "name": "Open index.html",
             "url": "file:///home/strixx-_-/Documents/computer_construction_site/main.html"
         }
     ]
