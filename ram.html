@@ -511,39 +511,15 @@
             object-fit: contain;
         }
 
-        @media (max-width: 760px) {
-            .memory-grid,
-            .storage-list {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .action-panel {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .button-group {
-                width: 100%;
-            }
-
-            .button-group button {
-                flex: 1;
+        @media screen and (min-width: 1800px) and (max-width: 2200px) {
+            body {
+                zoom: 0.67;
             }
         }
-
-        @media (max-width: 480px) {
-            .memory-grid,
-            .storage-list {
-                grid-template-columns: 1fr;
-            }
-
-            .request-panel,
-            .storage-panel {
-                padding: 17px;
-            }
-
-            .game-topline {
-                padding: 14px;
+        
+        @media screen and (min-width: 3000px) {
+            body {
+                zoom: 1;
             }
         }
     </style>
